@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en" class="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ashwin C — AI &amp; Full Stack Developer</title>
+    <meta
+      name="description"
+      content="Portfolio of Ashwin C — Computer Science Engineer, Full Stack Developer, and AI Enthusiast based in Puducherry, India. Experienced in Spring Boot microservices, Next.js, Express.js, Python, Docker, Kubernetes, and AI-powered systems."
+    />
+    <meta
+      name="keywords"
+      content="Ashwin C, Computer Science Engineer, Full Stack Developer, AI Enthusiast, Spring Boot, Microservices, Next.js, Docker, Kubernetes, Puducherry, Software Engineer Portfolio"
+    />
+    <meta name="author" content="Ashwin C" />
+    <meta name="theme-color" content="#ffffff" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Ashwin C — Computer Science Engineer &amp; Full Stack Developer" />
+    <meta
+      property="og:description"
+      content="Building Intelligent Solutions Through Code. Explore projects in microservices architecture, AI cybersecurity, and full-stack engineering."
+    />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Ashwin C — Computer Science Engineer &amp; Full Stack Developer" />
+    <meta
+      name="twitter:description"
+      content="Building Intelligent Solutions Through Code. Full Stack Developer &amp; AI Enthusiast."
+    />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Ashwin C",
+        "jobTitle": "AI & Full Stack Developer | Computer Science Engineering Student",
+        "email": "mailto:ashwincaliaperoumal@gmail.com",
+        "telephone": "+91-9514269546",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Puducherry",
+          "addressCountry": "IN"
+        },
+        "alumniOf": {
+          "@type": "CollegeOrUniversity",
+          "name": "Sri Venkateshwaraa College of Engineering and Technology"
+        },
+        "sameAs": [
+          "https://github.com/ashwin2006-ai",
+          "https://linkedin.com/in/ashwin-c-7275b02a3"
+        ]
+      }
+    </script>
+
+    <!-- Prevent theme flash & browser scroll restoration/hash jump before React hydration -->
+    <script>
+      (function () {
+        try {
+          if ('scrollRestoration' in window.history) {
+            window.history.scrollRestoration = 'manual';
+          }
+          if (window.location.pathname === '/' && window.location.hash) {
+            window.history.replaceState(
+              null,
+              '',
+              window.location.pathname + window.location.search
+            );
+          }
+          try {
+            localStorage.removeItem('ashwin-portfolio-theme');
+          } catch (e) {}
+          var sessionTheme = sessionStorage.getItem('ashwin-portfolio-theme');
+          var theme = sessionTheme === 'dark' ? 'dark' : 'light';
+          document.documentElement.classList.toggle('dark', theme === 'dark');
+          document.documentElement.classList.toggle('light', theme === 'light');
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
