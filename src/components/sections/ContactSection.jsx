@@ -256,7 +256,7 @@ export default function ContactSection() {
   return (
     <section
       id="contact"
-      className="flex min-h-[100svh] flex-col justify-center border-t border-hairline bg-surface-secondary pb-20 pt-24 sm:pb-24 sm:pt-28"
+      className="flex min-h-[100svh] w-full max-w-full flex-col justify-center overflow-x-clip border-t border-hairline bg-surface-secondary pb-20 pt-24 sm:pb-24 sm:pt-28"
     >
       <ClickSpark
         sparkColor={
@@ -271,7 +271,7 @@ export default function ContactSection() {
         easing="ease-out"
         className="!h-auto"
       >
-        <div className="mx-auto w-full max-w-6xl px-4 sm:px-6">
+        <div className="mx-auto w-full max-w-6xl min-w-0 px-4 sm:px-6">
           {/* Header */}
           <div className="mx-auto max-w-2xl text-center">
             <p className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-blue-600 dark:text-cyan-400">
@@ -305,9 +305,9 @@ export default function ContactSection() {
               flicker={0.35}
             >
               <div className="relative rounded-[28px] bg-card-glass p-6 sm:p-8 lg:p-10">
-                <div className="grid gap-8 lg:grid-cols-12">
+                <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
                   {/* Direct Contact Info & Quick Actions */}
-                  <div className="flex flex-col justify-between gap-6 lg:col-span-5">
+                  <div className="flex min-w-0 flex-col justify-between gap-6 lg:col-span-5">
                     <div className="space-y-4">
                       <div className="inline-flex items-center gap-2 rounded-full border border-hairline-strong bg-surface-primary/80 px-3 py-1 text-xs font-medium text-ink-secondary">
                         <span className="h-2 w-2 rounded-full bg-emerald-500" />
@@ -459,7 +459,7 @@ export default function ContactSection() {
                   <form
                     onSubmit={handleSubmit}
                     noValidate
-                    className="flex flex-col justify-between rounded-2xl border border-hairline bg-surface-primary/55 p-5 sm:p-6 lg:col-span-7"
+                    className="flex min-w-0 flex-col justify-between rounded-2xl border border-hairline bg-surface-primary/55 p-5 sm:p-6 lg:col-span-7"
                   >
                     <div>
                       {/* Honeypot anti-spam field */}

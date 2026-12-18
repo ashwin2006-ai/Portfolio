@@ -13,9 +13,9 @@ export default function AboutSection() {
   return (
     <section
       id="about"
-      className="flex min-h-[100svh] flex-col justify-center border-t border-hairline bg-surface-secondary pb-16 pt-24 sm:pb-20 sm:pt-28"
+      className="flex min-h-[100svh] w-full max-w-full flex-col justify-center overflow-x-clip border-t border-hairline bg-surface-secondary pb-16 pt-24 sm:pb-20 sm:pt-28"
     >
-      <div className="mx-auto w-full max-w-6xl px-4 sm:px-6">
+      <div className="mx-auto w-full max-w-6xl min-w-0 px-4 sm:px-6">
         <Reveal>
           <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
             <div>
@@ -32,9 +32,9 @@ export default function AboutSection() {
           </div>
         </Reveal>
 
-        <div className="mt-10 grid gap-6 lg:grid-cols-12">
+        <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-12">
           {/* Concise Intro Card */}
-          <Reveal delay={0.05} className="lg:col-span-5">
+          <Reveal delay={0.05} className="min-w-0 lg:col-span-5">
             <div className="flex h-full flex-col justify-between rounded-3xl bg-card-glass p-6 sm:p-8">
               <div className="space-y-4 text-sm leading-relaxed text-ink-secondary sm:text-base">
                 <p>
@@ -91,11 +91,11 @@ export default function AboutSection() {
           </Reveal>
 
           {/* 4 Structured Pillars */}
-          <div className="grid gap-4 sm:grid-cols-2 lg:col-span-7">
+          <div className="grid min-w-0 grid-cols-1 gap-4 sm:grid-cols-2 lg:col-span-7">
             {ABOUT_HIGHLIGHTS.map((item, idx) => {
               const Icon = ICON_MAP[item.id] || Cpu;
               return (
-                <Reveal key={item.id} delay={0.07 + idx * 0.04}>
+                <Reveal key={item.id} delay={0.07 + idx * 0.04} className="min-w-0">
                   <div className="group h-full rounded-3xl bg-card-glass p-6 transition duration-300 hover:-translate-y-1 hover:border-blue-500/35">
                     <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-hairline bg-blue-500/10 text-blue-600 dark:text-cyan-400">
                       <Icon className="h-5 w-5" />

@@ -6,9 +6,9 @@ export default function ExperienceSection() {
   return (
     <section
       id="experience"
-      className="flex min-h-[100svh] flex-col justify-center border-t border-hairline bg-surface-primary pb-16 pt-24 sm:pb-20 sm:pt-28"
+      className="flex min-h-[100svh] w-full max-w-full flex-col justify-center overflow-x-clip border-t border-hairline bg-surface-primary pb-16 pt-24 sm:pb-20 sm:pt-28"
     >
-      <div className="mx-auto w-full max-w-6xl px-4 sm:px-6">
+      <div className="mx-auto w-full max-w-6xl min-w-0 px-4 sm:px-6">
         <Reveal>
           <p className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-blue-600 dark:text-cyan-400">
             04 / Experience &amp; Achievements
@@ -29,7 +29,7 @@ export default function ExperienceSection() {
                     <Icon className="h-4 w-4" />
                   </div>
 
-                  <div className="flex-1 rounded-3xl bg-card-glass p-6 transition duration-300 hover:border-blue-500/35 sm:p-7">
+                  <div className="min-w-0 flex-1 rounded-3xl bg-card-glass p-6 transition duration-300 hover:border-blue-500/35 sm:p-7">
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <span className="rounded-full border border-hairline bg-blue-500/10 px-3 py-0.5 font-mono text-xs font-medium text-blue-600 dark:text-cyan-300">
                         {item.period}

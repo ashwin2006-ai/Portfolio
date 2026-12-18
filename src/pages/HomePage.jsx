@@ -63,7 +63,7 @@ export default function HomePage() {
 
   return (
     <PageTransition>
-      <main>
+      <main className="w-full max-w-full min-w-0 overflow-x-clip">
         <HeroSection />
         <AboutSection />
         <SkillsSection />

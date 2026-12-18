@@ -200,7 +200,7 @@ const SKILL_GROUPS = [
     title: 'Frontend',
     subtitle: 'Responsive interfaces, modern UI architecture & interactive state',
     colSpan: 3,
-    skillCols: 'grid-cols-2 sm:grid-cols-3',
+    skillCols: 'grid-cols-1 min-[420px]:grid-cols-2 sm:grid-cols-3',
     badgeClass:
       'border-blue-500/20 bg-blue-500/10 text-blue-600 dark:border-blue-400/25 dark:bg-blue-400/10 dark:text-blue-300',
     accentLine: 'from-blue-600 via-cyan-500 to-sky-400',
@@ -212,7 +212,7 @@ const SKILL_GROUPS = [
     title: 'AI & Machine Learning',
     subtitle: 'Intelligent workflows, model reasoning & applied GenAI systems',
     colSpan: 3,
-    skillCols: 'grid-cols-2',
+    skillCols: 'grid-cols-1 min-[420px]:grid-cols-2',
     badgeClass:
       'border-indigo-500/20 bg-indigo-500/10 text-indigo-600 dark:border-indigo-400/25 dark:bg-indigo-400/10 dark:text-indigo-300',
     accentLine: 'from-indigo-600 via-blue-500 to-cyan-400',
@@ -224,7 +224,7 @@ const SKILL_GROUPS = [
     title: 'Backend',
     subtitle: 'REST APIs, server logic & scalable application services',
     colSpan: 2,
-    skillCols: 'grid-cols-1 sm:grid-cols-2',
+    skillCols: 'grid-cols-1 min-[420px]:grid-cols-2',
     badgeClass:
       'border-cyan-500/20 bg-cyan-500/10 text-cyan-700 dark:border-cyan-400/25 dark:bg-cyan-400/10 dark:text-cyan-300',
     accentLine: 'from-cyan-600 via-sky-500 to-blue-500',
@@ -236,7 +236,7 @@ const SKILL_GROUPS = [
     title: 'Database',
     subtitle: 'Relational schemas, document models & cloud sync',
     colSpan: 2,
-    skillCols: 'grid-cols-1 sm:grid-cols-2',
+    skillCols: 'grid-cols-1 min-[420px]:grid-cols-2',
     badgeClass:
       'border-emerald-500/20 bg-emerald-500/10 text-emerald-700 dark:border-emerald-400/25 dark:bg-emerald-400/10 dark:text-emerald-300',
     accentLine: 'from-emerald-600 via-teal-500 to-cyan-500',
@@ -248,7 +248,7 @@ const SKILL_GROUPS = [
     title: 'Tools & Platforms',
     subtitle: 'Version control, collaborative workflows & cloud deployment',
     colSpan: 2,
-    skillCols: 'grid-cols-2',
+    skillCols: 'grid-cols-1 min-[420px]:grid-cols-2',
     badgeClass:
       'border-violet-500/20 bg-violet-500/10 text-violet-700 dark:border-violet-400/25 dark:bg-violet-400/10 dark:text-violet-300',
     accentLine: 'from-violet-600 via-purple-500 to-blue-500',
@@ -296,17 +296,17 @@ export default function SkillsSection() {
         colSpan: selectedCategory === 'all' ? group.colSpan : 1,
         rowSpan: 1,
         content: (
-          <div className="flex h-full flex-col justify-between gap-4">
-            <div>
-              <div className="flex items-center justify-between gap-3">
+          <div className="flex h-full min-w-0 flex-col justify-between gap-4">
+            <div className="min-w-0">
+              <div className="flex flex-wrap items-center justify-between gap-2">
                 <span
-                  className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 font-mono text-[11px] font-semibold tracking-wider uppercase ${group.badgeClass}`}
+                  className={`inline-flex max-w-full items-center gap-1.5 rounded-full border px-2.5 py-0.5 font-mono text-[11px] font-semibold tracking-wider uppercase ${group.badgeClass}`}
                 >
                   <span>{group.index}</span>
                   <span>/</span>
-                  <span>{group.title}</span>
+                  <span className="truncate">{group.title}</span>
                 </span>
-                <span className="font-mono text-[11px] text-ink-muted">
+                <span className="shrink-0 font-mono text-[11px] text-ink-muted">
                   {group.skills.length} skills
                 </span>
               </div>
@@ -323,11 +323,11 @@ export default function SkillsSection() {
               </p>
             </div>
 
-            <div className={`grid gap-2 ${group.skillCols}`}>
+            <div className={`grid min-w-0 gap-2 ${group.skillCols}`}>
               {group.skills.map((skillName) => (
                 <div
                   key={`${group.id}-${skillName}`}
-                  className="flex items-center gap-2.5 rounded-xl border border-slate-200/80 bg-slate-50/90 px-3 py-2 text-xs font-medium text-ink-primary transition-colors duration-200 hover:border-blue-500/40 hover:bg-white dark:border-white/10 dark:bg-white/[0.04] dark:hover:border-cyan-400/40 dark:hover:bg-white/[0.08]"
+                  className="flex min-w-0 items-center gap-2.5 rounded-xl border border-slate-200/80 bg-slate-50/90 px-3 py-2 text-xs font-medium text-ink-primary transition-colors duration-200 hover:border-blue-500/40 hover:bg-white dark:border-white/10 dark:bg-white/[0.04] dark:hover:border-cyan-400/40 dark:hover:bg-white/[0.08]"
                 >
                   <TechLogo name={skillName} isDark={isDark} className="h-4 w-4" />
                   <span className="truncate font-mono text-[12px]">{skillName}</span>
@@ -356,9 +356,9 @@ export default function SkillsSection() {
   return (
     <section
       id="skills"
-      className="flex min-h-[100svh] flex-col justify-center border-t border-hairline bg-surface-primary pb-16 pt-24 sm:pb-20 sm:pt-28"
+      className="flex min-h-[100svh] w-full max-w-full flex-col justify-center overflow-x-clip border-t border-hairline bg-surface-primary pb-16 pt-24 sm:pb-20 sm:pt-28"
     >
-      <div className="mx-auto w-full max-w-6xl px-4 sm:px-6">
+      <div className="mx-auto w-full max-w-6xl min-w-0 px-4 sm:px-6">
         {/* Section Heading & Category Filter Controls */}
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-2xl">
@@ -437,8 +437,8 @@ export default function SkillsSection() {
         </div>
 
         {/* Continuous Tech Stack Stream — React Bits LogoLoop */}
-        <div className="mt-10 rounded-3xl border border-hairline bg-card-glass px-4 py-5 sm:px-6">
-          <div className="mb-3 flex items-center justify-between gap-4">
+        <div className="mt-10 w-full min-w-0 overflow-hidden rounded-3xl border border-hairline bg-card-glass px-4 py-5 sm:px-6">
+          <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
             <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-ink-muted">
               Core Technologies
             </span>

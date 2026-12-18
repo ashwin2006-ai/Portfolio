@@ -8,8 +8,8 @@ const CURRENT_YEAR = new Date().getFullYear();
 export default function Footer() {
 
   return (
-    <footer className="border-t border-hairline bg-surface-primary py-12">
-      <div className="mx-auto flex max-w-6xl flex-col gap-8 px-4 sm:px-6 md:flex-row md:items-center md:justify-between">
+    <footer className="w-full max-w-full overflow-x-clip border-t border-hairline bg-surface-primary py-12">
+      <div className="mx-auto flex w-full max-w-6xl min-w-0 flex-col gap-8 px-4 sm:px-6 md:flex-row md:items-center md:justify-between">
         <div className="space-y-2">
           <div className="flex items-center gap-2.5">
             <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-hairline-strong bg-card-glass font-display text-xs font-bold text-ink-primary">

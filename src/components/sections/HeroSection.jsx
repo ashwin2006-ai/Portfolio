@@ -44,16 +44,16 @@ function polarCoords(angleDeg) {
 
 const SIZE_CLASSES = {
   sm: {
-    box: 'h-8 w-8 sm:h-10 sm:w-10',
-    svg: 'h-4 w-4 sm:h-[18px] sm:w-[18px]',
+    box: 'h-5 w-5 sm:h-7 sm:w-7 md:h-9 md:w-9 lg:h-10 lg:w-10',
+    svg: 'h-2.5 w-2.5 sm:h-3.5 sm:w-3.5 md:h-[18px] md:w-[18px]',
   },
   md: {
-    box: 'h-9 w-9 sm:h-11 sm:w-11',
-    svg: 'h-[18px] w-[18px] sm:h-5 sm:w-5',
+    box: 'h-[22px] w-[22px] sm:h-8 sm:w-8 md:h-10 md:w-10 lg:h-11 lg:w-11',
+    svg: 'h-3 w-3 sm:h-4 sm:w-4 md:h-5 md:w-5',
   },
   lg: {
-    box: 'h-10 w-10 sm:h-12 sm:w-12',
-    svg: 'h-5 w-5 sm:h-[22px] sm:w-[22px]',
+    box: 'h-6 w-6 sm:h-9 sm:w-9 md:h-11 md:w-11 lg:h-12 lg:w-12',
+    svg: 'h-3.5 w-3.5 sm:h-[18px] sm:w-[18px] md:h-[22px] md:w-[22px]',
   },
 };
 
@@ -415,7 +415,7 @@ export default function HeroSection() {
   return (
     <section
       id="top"
-      className="relative flex min-h-[100svh] flex-col justify-between overflow-hidden bg-gradient-to-b from-[#f6f9ff] via-[#ffffff] to-[#f4f1ff] pb-8 pt-20 dark:from-[#060916] dark:via-[#05070e] dark:to-[#0c0a1d] sm:pb-10 sm:pt-24"
+      className="relative box-border flex min-h-[100svh] w-full max-w-full min-w-0 flex-col justify-between overflow-x-clip bg-gradient-to-b from-[#f6f9ff] via-[#ffffff] to-[#f4f1ff] pb-6 pt-12 dark:from-[#060916] dark:via-[#05070e] dark:to-[#0c0a1d] sm:pb-8 sm:pt-16 md:pb-10 md:pt-24"
     >
       {/* Arctic Aurora Atmospheric Glow */}
       <div
@@ -453,225 +453,229 @@ export default function HeroSection() {
         />
       </div>
 
-      {/* 4 Rotating Concentric Orbital Rings & 20 Planetary Tech Icons */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-[2] flex items-center justify-center overflow-hidden"
-      >
-        <div className="relative flex h-[1080px] w-[1080px] shrink-0 items-center justify-center">
-          {/* Inner Sun Halo around ASHWIN */}
-          <div className="pointer-events-none absolute h-[280px] w-[280px] rounded-full border border-sky-300/35 shadow-[0_0_32px_rgba(56,189,248,0.12)] sm:h-[380px] sm:w-[380px] lg:h-[460px] lg:w-[460px] dark:border-cyan-400/18">
-            <span className="absolute left-[14.6%] top-[14.6%] h-1.5 w-1.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-cyan-400/75 shadow-[0_0_10px_rgba(34,211,238,0.7)]" />
-            <span className="absolute left-[85.4%] top-[85.4%] h-1.5 w-1.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-violet-400/75 shadow-[0_0_10px_rgba(167,139,250,0.7)]" />
+      <div aria-hidden="true" className="hidden h-4 md:block sm:h-6" />
+
+      {/* Centered Hero Introduction & Responsive Orbital Stage */}
+      <div className="relative z-10 mx-auto my-auto flex w-full max-w-2xl flex-col items-center px-4 text-center md:static sm:px-6">
+        {/* On mobile (<768px), .hero-solar-hub scales with clamp() to fit 320px-430px screens cleanly; on md+ it expands across the full hero */}
+        <div className="relative mx-auto flex aspect-square w-[clamp(276px,84vw,360px)] items-center justify-center md:static md:aspect-auto md:h-auto md:w-full">
+          {/* 4 Rotating Concentric Orbital Rings & 20 Planetary Tech Icons */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 z-[2] flex items-center justify-center md:inset-0"
+          >
+            <div className="relative flex h-full w-full items-center justify-center md:h-auto md:w-auto">
+              {/* Inner Sun Halo around ASHWIN */}
+              <div className="pointer-events-none absolute h-[38%] w-[38%] rounded-full border border-sky-300/35 shadow-[0_0_32px_rgba(56,189,248,0.12)] md:h-[420px] md:w-[420px] lg:h-[480px] lg:w-[480px] dark:border-cyan-400/18">
+                <span className="absolute left-[14.6%] top-[14.6%] h-1.5 w-1.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-cyan-400/75 shadow-[0_0_10px_rgba(34,211,238,0.7)]" />
+                <span className="absolute left-[85.4%] top-[85.4%] h-1.5 w-1.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-violet-400/75 shadow-[0_0_10px_rgba(167,139,250,0.7)]" />
+              </div>
+
+              {/* Orbit Ring 1 (38s clockwise): 4 icons */}
+              <div className="pointer-events-none absolute h-[54%] w-[54%] rounded-full border border-cyan-300/45 shadow-[0_0_24px_rgba(56,189,248,0.09)] md:h-[500px] md:w-[500px] lg:h-[640px] lg:w-[640px] animate-hero-orbit-r1 dark:border-cyan-400/22">
+                <span className="absolute left-[29.3%] top-[5%] h-1.5 w-1.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-sky-400/80 shadow-[0_0_8px_rgba(56,189,248,0.75)]" />
+                <span className="absolute left-[70.7%] top-[95%] h-1.5 w-1.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-violet-400/80" />
+
+                {RING_1_ICONS.map((icon, idx) => (
+                  <OrbitalLogo
+                    key={icon.label}
+                    icon={icon}
+                    isDark={isDark}
+                    delay={0.12 + idx * 0.045}
+                    counterClass="animate-hero-orbit-r1-counter"
+                    reduceMotion={reduceMotion}
+                  />
+                ))}
+              </div>
+
+              {/* Orbit Ring 2 (52s counter-clockwise): 5 icons */}
+              <div className="pointer-events-none absolute h-[69%] w-[69%] rounded-full border border-blue-300/40 md:h-[580px] md:w-[580px] lg:h-[760px] lg:w-[760px] animate-hero-orbit-r2 dark:border-sky-400/20">
+                <span className="absolute left-[50%] top-[0%] h-1.5 w-1.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-cyan-400/75 shadow-[0_0_10px_rgba(34,211,238,0.7)] sm:h-2 sm:w-2" />
+                <span className="absolute left-[50%] top-[100%] h-1.5 w-1.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-indigo-400/75" />
+
+                {RING_2_ICONS.map((icon, idx) => (
+                  <OrbitalLogo
+                    key={icon.label}
+                    icon={icon}
+                    isDark={isDark}
+                    delay={0.12 + (RING_1_ICONS.length + idx) * 0.045}
+                    counterClass="animate-hero-orbit-r2-counter"
+                    reduceMotion={reduceMotion}
+                  />
+                ))}
+              </div>
+
+              {/* Orbit Ring 3 (66s clockwise): 5 icons */}
+              <div className="pointer-events-none absolute h-[84%] w-[84%] rounded-full border border-indigo-300/35 md:h-[660px] md:w-[660px] lg:h-[880px] lg:w-[880px] animate-hero-orbit-r3 dark:border-indigo-400/18">
+                <span className="absolute left-[22%] top-[8.6%] h-1.5 w-1.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-blue-400/75" />
+                <span className="absolute left-[78%] top-[91.4%] h-1.5 w-1.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-purple-400/70 shadow-[0_0_10px_rgba(167,139,250,0.65)] sm:h-2 sm:w-2" />
+
+                {RING_3_ICONS.map((icon, idx) => (
+                  <OrbitalLogo
+                    key={icon.label}
+                    icon={icon}
+                    isDark={isDark}
+                    delay={
+                      0.12 +
+                      (RING_1_ICONS.length + RING_2_ICONS.length + idx) * 0.045
+                    }
+                    counterClass="animate-hero-orbit-r3-counter"
+                    reduceMotion={reduceMotion}
+                  />
+                ))}
+              </div>
+
+              {/* Orbit Ring 4 (82s counter-clockwise): 6 icons */}
+              <div className="pointer-events-none absolute h-full w-full rounded-full border border-dashed border-violet-300/40 md:h-[730px] md:w-[730px] lg:h-[960px] lg:w-[960px] xl:h-[1020px] xl:w-[1020px] animate-hero-orbit-r4 dark:border-purple-400/16">
+                <span className="absolute left-[50%] top-[0%] h-1.5 w-1.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-sky-400/65 shadow-[0_0_10px_rgba(56,189,248,0.65)] sm:h-2 sm:w-2" />
+                <span className="absolute left-[50%] top-[100%] h-1.5 w-1.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-violet-400/65 sm:h-2 sm:w-2" />
+
+                {RING_4_ICONS.map((icon, idx) => (
+                  <OrbitalLogo
+                    key={icon.label}
+                    icon={icon}
+                    isDark={isDark}
+                    delay={
+                      0.12 +
+                      (RING_1_ICONS.length +
+                        RING_2_ICONS.length +
+                        RING_3_ICONS.length +
+                        idx) *
+                        0.045
+                    }
+                    counterClass="animate-hero-orbit-r4-counter"
+                    reduceMotion={reduceMotion}
+                  />
+                ))}
+              </div>
+            </div>
           </div>
 
-          {/* Orbit Ring 1 (38s clockwise): 4 icons */}
-          <div className="pointer-events-none absolute h-[470px] w-[470px] rounded-full border border-cyan-300/45 shadow-[0_0_24px_rgba(56,189,248,0.09)] sm:h-[560px] sm:w-[560px] lg:h-[640px] lg:w-[640px] animate-hero-orbit-r1 dark:border-cyan-400/22">
-            <span className="absolute left-[29.3%] top-[5%] h-1.5 w-1.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-sky-400/80 shadow-[0_0_8px_rgba(56,189,248,0.75)]" />
-            <span className="absolute left-[70.7%] top-[95%] h-1.5 w-1.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-violet-400/80" />
+          {/* Central Readability Halo keeping foreground text clean and unobstructed */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 z-[3] bg-[radial-gradient(circle_at_50%_50%,rgba(255,255,255,0.92)_0%,rgba(246,249,255,0.74)_28%,transparent_54%)] dark:bg-[radial-gradient(circle_at_50%_50%,rgba(5,7,14,0.88)_0%,rgba(6,9,22,0.68)_28%,transparent_54%)]"
+          />
 
-            {RING_1_ICONS.map((icon, idx) => (
-              <OrbitalLogo
-                key={icon.label}
-                icon={icon}
-                isDark={isDark}
-                delay={0.12 + idx * 0.045}
-                counterClass="animate-hero-orbit-r1-counter"
-                reduceMotion={reduceMotion}
-              />
-            ))}
-          </div>
+          {/* Centered Title Stack inside Inner Halo */}
+          <div className="relative z-10 flex max-w-[126px] flex-col items-center min-[375px]:max-w-[152px] sm:max-w-[172px] md:max-w-2xl">
+            {/* Small Introduction */}
+            <div
+              className={`inline-flex items-center gap-1.5 rounded-full border border-sky-200/85 bg-white/85 px-2.5 py-1 backdrop-blur-md transition-all duration-500 ease-out motion-reduce:transition-none sm:gap-2 sm:px-3.5 md:px-4 md:py-1.5 dark:border-cyan-400/25 dark:bg-white/[0.05] ${
+                entered ? 'translate-y-0 opacity-100' : 'translate-y-2 opacity-0'
+              }`}
+            >
+              <span className="h-1.5 w-1.5 rounded-full bg-gradient-to-r from-cyan-500 to-violet-600" />
+              <span className="font-mono text-[9px] font-semibold uppercase tracking-[0.18em] text-indigo-700 min-[375px]:text-[10px] md:text-xs md:tracking-[0.26em] dark:text-cyan-300">
+                HELLO, I&apos;M
+              </span>
+            </div>
 
-          {/* Orbit Ring 2 (52s counter-clockwise): 5 icons */}
-          <div className="pointer-events-none absolute h-[540px] w-[540px] rounded-full border border-blue-300/40 sm:h-[660px] sm:w-[660px] lg:h-[760px] lg:w-[760px] animate-hero-orbit-r2 dark:border-sky-400/20">
-            <span className="absolute left-[50%] top-[0%] h-2 w-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-cyan-400/75 shadow-[0_0_10px_rgba(34,211,238,0.7)]" />
-            <span className="absolute left-[50%] top-[100%] h-1.5 w-1.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-indigo-400/75" />
+            {/* Main Name Heading: BlurText entrance + GradientText highlight */}
+            <h1 className="mt-2 grid place-items-center text-center font-display text-[1.45rem] font-black leading-none tracking-[0.06em] min-[375px]:mt-2.5 min-[375px]:text-[1.75rem] min-[414px]:text-[1.95rem] md:mt-6 md:text-7xl md:tracking-[0.08em] lg:text-8xl">
+              <span
+                className={`[grid-area:1/1] transition-opacity duration-300 motion-reduce:hidden ${
+                  nameSettled ? 'pointer-events-none opacity-0' : 'opacity-100'
+                }`}
+                aria-hidden={nameSettled}
+              >
+                <BlurText
+                  text="ASHWIN"
+                  delay={45}
+                  animateBy="letters"
+                  direction="bottom"
+                  stepDuration={0.28}
+                  blur={8}
+                  trigger="load"
+                  color={isDark ? '#38bdf8' : '#2563eb'}
+                  onAnimationComplete={() => setNameSettled(true)}
+                  className="justify-center font-display text-[1.45rem] font-black leading-none tracking-[0.06em] min-[375px]:text-[1.75rem] min-[414px]:text-[1.95rem] md:text-7xl md:tracking-[0.08em] lg:text-8xl"
+                />
+              </span>
+              <span
+                className={`[grid-area:1/1] transition-opacity duration-300 motion-reduce:opacity-100 ${
+                  nameSettled ? 'opacity-100' : 'pointer-events-none opacity-0'
+                }`}
+              >
+                <GradientText
+                  colors={
+                    isDark
+                      ? ['#38bdf8', '#60a5fa', '#a78bfa', '#c084fc']
+                      : ['#0284c7', '#2563eb', '#6d28d9', '#7c3aed']
+                  }
+                  animationSpeed={7}
+                  variant="linear"
+                  followPointer={true}
+                  glow={isDark ? 0.28 : 0.14}
+                  className="leading-none"
+                >
+                  ASHWIN
+                </GradientText>
+              </span>
+            </h1>
 
-            {RING_2_ICONS.map((icon, idx) => (
-              <OrbitalLogo
-                key={icon.label}
-                icon={icon}
-                isDark={isDark}
-                delay={0.12 + (RING_1_ICONS.length + idx) * 0.045}
-                counterClass="animate-hero-orbit-r2-counter"
-                reduceMotion={reduceMotion}
-              />
-            ))}
-          </div>
-
-          {/* Orbit Ring 3 (66s clockwise): 5 icons */}
-          <div className="pointer-events-none absolute h-[610px] w-[610px] rounded-full border border-indigo-300/35 sm:h-[760px] sm:w-[760px] lg:h-[890px] lg:w-[890px] animate-hero-orbit-r3 dark:border-indigo-400/18">
-            <span className="absolute left-[22%] top-[8.6%] h-1.5 w-1.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-blue-400/75" />
-            <span className="absolute left-[78%] top-[91.4%] h-2 w-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-purple-400/70 shadow-[0_0_10px_rgba(167,139,250,0.65)]" />
-
-            {RING_3_ICONS.map((icon, idx) => (
-              <OrbitalLogo
-                key={icon.label}
-                icon={icon}
-                isDark={isDark}
-                delay={
-                  0.12 +
-                  (RING_1_ICONS.length + RING_2_ICONS.length + idx) * 0.045
-                }
-                counterClass="animate-hero-orbit-r3-counter"
-                reduceMotion={reduceMotion}
-              />
-            ))}
-          </div>
-
-          {/* Orbit Ring 4 (82s counter-clockwise): 6 icons */}
-          <div className="pointer-events-none absolute h-[680px] w-[680px] rounded-full border border-dashed border-violet-300/40 sm:h-[860px] sm:w-[860px] lg:h-[1020px] lg:w-[1020px] animate-hero-orbit-r4 dark:border-purple-400/16">
-            <span className="absolute left-[50%] top-[0%] h-2 w-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-sky-400/65 shadow-[0_0_10px_rgba(56,189,248,0.65)]" />
-            <span className="absolute left-[50%] top-[100%] h-2 w-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-violet-400/65" />
-
-            {RING_4_ICONS.map((icon, idx) => (
-              <OrbitalLogo
-                key={icon.label}
-                icon={icon}
-                isDark={isDark}
-                delay={
-                  0.12 +
-                  (RING_1_ICONS.length +
-                    RING_2_ICONS.length +
-                    RING_3_ICONS.length +
-                    idx) *
-                    0.045
-                }
-                counterClass="animate-hero-orbit-r4-counter"
-                reduceMotion={reduceMotion}
-              />
-            ))}
+            {/* Professional Title */}
+            <h2
+              className={`mt-1.5 font-display text-[10px] font-bold leading-snug tracking-tight text-slate-800 transition-all duration-500 delay-200 ease-out motion-reduce:transition-none min-[375px]:mt-2 min-[375px]:text-[11px] md:mt-4 md:text-2xl lg:text-[1.75rem] dark:text-slate-100 ${
+                entered ? 'translate-y-0 opacity-100' : 'translate-y-2 opacity-0'
+              }`}
+            >
+              AI &amp; Full Stack Developer
+            </h2>
           </div>
         </div>
-      </div>
 
-      {/* Central Readability Halo keeping foreground text clean and unobstructed */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-[3] bg-[radial-gradient(circle_at_50%_50%,rgba(255,255,255,0.92)_0%,rgba(246,249,255,0.74)_25%,transparent_52%)] dark:bg-[radial-gradient(circle_at_50%_50%,rgba(5,7,14,0.88)_0%,rgba(6,9,22,0.68)_25%,transparent_52%)]"
-      />
+        {/* Description via React Bits BlurText */}
+        <div
+          className={`relative z-10 mt-4 max-w-sm transition-opacity duration-500 delay-300 motion-reduce:transition-none sm:max-w-md md:mt-4 md:max-w-xl ${
+            entered ? 'opacity-100' : 'opacity-0'
+          }`}
+        >
+          <BlurText
+            text={HERO_DESCRIPTION}
+            delay={35}
+            animateBy="words"
+            direction="bottom"
+            stepDuration={0.28}
+            blur={6}
+            trigger="load"
+            className="justify-center text-center text-sm leading-relaxed text-slate-600 sm:text-base md:text-lg dark:text-slate-300"
+          />
+        </div>
 
-      <div aria-hidden="true" className="h-4 sm:h-6" />
-
-      {/* Centered Hero Introduction */}
-      <div className="relative z-10 mx-auto w-full max-w-2xl px-4 text-center sm:px-6">
-        <div className="flex flex-col items-center">
-          {/* Small Introduction */}
-          <div
-            className={`inline-flex items-center gap-2 rounded-full border border-sky-200/85 bg-white/85 px-4 py-1.5 backdrop-blur-md transition-all duration-500 ease-out motion-reduce:transition-none dark:border-cyan-400/25 dark:bg-white/[0.05] ${
-              entered ? 'translate-y-0 opacity-100' : 'translate-y-2 opacity-0'
-            }`}
-          >
-            <span className="h-1.5 w-1.5 rounded-full bg-gradient-to-r from-cyan-500 to-violet-600" />
-            <span className="font-mono text-xs font-semibold uppercase tracking-[0.26em] text-indigo-700 dark:text-cyan-300">
-              HELLO, I&apos;M
-            </span>
-          </div>
-
-          {/* Main Name Heading: BlurText entrance + GradientText highlight */}
-          <h1 className="mt-5 grid place-items-center text-center font-display text-6xl font-black leading-none tracking-[0.08em] sm:mt-6 sm:text-7xl md:text-8xl">
-            <span
-              className={`[grid-area:1/1] transition-opacity duration-300 motion-reduce:hidden ${
-                nameSettled ? 'pointer-events-none opacity-0' : 'opacity-100'
-              }`}
-              aria-hidden={nameSettled}
+        {/* CTA Buttons wrapped in React Bits Magnet */}
+        <div
+          className={`relative z-10 mt-6 flex flex-wrap items-center justify-center gap-3 transition-all duration-500 delay-[420ms] ease-out motion-reduce:transition-none sm:gap-4 md:mt-8 ${
+            entered ? 'translate-y-0 opacity-100' : 'translate-y-3 opacity-0'
+          }`}
+        >
+          <Magnet padding={44} magnetStrength={3.5} scale={1.03}>
+            <a
+              href="#projects"
+              onClick={(e) => scrollToSection(e, 'projects')}
+              className="group inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-blue-600 via-indigo-600 to-violet-600 px-5 py-3 text-sm font-semibold text-white shadow-[0_12px_28px_-8px_rgba(79,70,229,0.45)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_16px_34px_-8px_rgba(79,70,229,0.58)] focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 md:px-6 md:py-3.5"
             >
-              <BlurText
-                text="ASHWIN"
-                delay={45}
-                animateBy="letters"
-                direction="bottom"
-                stepDuration={0.28}
-                blur={8}
-                trigger="load"
-                color={isDark ? '#38bdf8' : '#2563eb'}
-                onAnimationComplete={() => setNameSettled(true)}
-                className="justify-center font-display text-6xl font-black leading-none tracking-[0.08em] sm:text-7xl md:text-8xl"
-              />
-            </span>
-            <span
-              className={`[grid-area:1/1] transition-opacity duration-300 motion-reduce:opacity-100 ${
-                nameSettled ? 'opacity-100' : 'pointer-events-none opacity-0'
-              }`}
+              <span>View My Work</span>
+              <ArrowDownRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:translate-y-0.5" />
+            </a>
+          </Magnet>
+
+          <Magnet padding={44} magnetStrength={3.5} scale={1.03}>
+            <a
+              href="#contact"
+              onClick={(e) => scrollToSection(e, 'contact')}
+              className="group inline-flex items-center gap-2 rounded-xl border border-sky-200/90 bg-white/90 px-5 py-3 text-sm font-semibold text-slate-800 shadow-sm backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 hover:border-blue-400/70 hover:text-blue-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 md:px-6 md:py-3.5 dark:border-cyan-400/25 dark:bg-white/[0.06] dark:text-slate-100 dark:hover:border-cyan-400/55 dark:hover:text-cyan-300"
             >
-              <GradientText
-                colors={
-                  isDark
-                    ? ['#38bdf8', '#60a5fa', '#a78bfa', '#c084fc']
-                    : ['#0284c7', '#2563eb', '#6d28d9', '#7c3aed']
-                }
-                animationSpeed={7}
-                variant="linear"
-                followPointer={true}
-                glow={isDark ? 0.28 : 0.14}
-                className="leading-none"
-              >
-                ASHWIN
-              </GradientText>
-            </span>
-          </h1>
-
-          {/* Professional Title */}
-          <h2
-            className={`mt-4 font-display text-xl font-bold tracking-tight text-slate-800 transition-all duration-500 delay-200 ease-out motion-reduce:transition-none sm:text-2xl md:text-[1.75rem] dark:text-slate-100 ${
-              entered ? 'translate-y-0 opacity-100' : 'translate-y-2 opacity-0'
-            }`}
-          >
-            AI &amp; Full Stack Developer
-          </h2>
-
-          {/* Description via React Bits BlurText */}
-          <div
-            className={`mt-4 max-w-xl transition-opacity duration-500 delay-300 motion-reduce:transition-none ${
-              entered ? 'opacity-100' : 'opacity-0'
-            }`}
-          >
-            <BlurText
-              text={HERO_DESCRIPTION}
-              delay={35}
-              animateBy="words"
-              direction="bottom"
-              stepDuration={0.28}
-              blur={6}
-              trigger="load"
-              className="justify-center text-center text-sm leading-relaxed text-slate-600 sm:text-base md:text-lg dark:text-slate-300"
-            />
-          </div>
-
-          {/* CTA Buttons wrapped in React Bits Magnet */}
-          <div
-            className={`mt-8 flex flex-wrap items-center justify-center gap-3.5 transition-all duration-500 delay-[420ms] ease-out motion-reduce:transition-none sm:gap-4 ${
-              entered ? 'translate-y-0 opacity-100' : 'translate-y-3 opacity-0'
-            }`}
-          >
-            <Magnet padding={44} magnetStrength={3.5} scale={1.03}>
-              <a
-                href="#projects"
-                onClick={(e) => scrollToSection(e, 'projects')}
-                className="group inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-blue-600 via-indigo-600 to-violet-600 px-6 py-3.5 text-sm font-semibold text-white shadow-[0_12px_28px_-8px_rgba(79,70,229,0.45)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_16px_34px_-8px_rgba(79,70,229,0.58)] focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
-              >
-                <span>View My Work</span>
-                <ArrowDownRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:translate-y-0.5" />
-              </a>
-            </Magnet>
-
-            <Magnet padding={44} magnetStrength={3.5} scale={1.03}>
-              <a
-                href="#contact"
-                onClick={(e) => scrollToSection(e, 'contact')}
-                className="group inline-flex items-center gap-2 rounded-xl border border-sky-200/90 bg-white/90 px-6 py-3.5 text-sm font-semibold text-slate-800 shadow-sm backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 hover:border-blue-400/70 hover:text-blue-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:border-cyan-400/25 dark:bg-white/[0.06] dark:text-slate-100 dark:hover:border-cyan-400/55 dark:hover:text-cyan-300"
-              >
-                <Mail className="h-4 w-4 text-blue-600 transition-transform duration-200 group-hover:scale-110 dark:text-cyan-400" />
-                <span>Contact Me</span>
-              </a>
-            </Magnet>
-          </div>
+              <Mail className="h-4 w-4 text-blue-600 transition-transform duration-200 group-hover:scale-110 dark:text-cyan-400" />
+              <span>Contact Me</span>
+            </a>
+          </Magnet>
         </div>
       </div>
 
       {/* Bottom Scroll-Down Indicator */}
       <div
-        className={`relative z-10 mt-8 flex justify-center transition-all duration-500 delay-500 ease-out motion-reduce:transition-none ${
+        className={`relative z-10 mt-4 flex justify-center transition-all duration-500 delay-500 ease-out motion-reduce:transition-none md:mt-8 ${
           entered ? 'translate-y-0 opacity-100' : 'translate-y-2 opacity-0'
         }`}
       >

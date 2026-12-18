@@ -40,7 +40,7 @@ export default function App() {
     <ThemeProvider>
       <MotionConfig reducedMotion="user">
         <BrowserRouter>
-          <div className="min-h-screen bg-surface-primary text-ink-primary">
+          <div className="min-h-screen w-full max-w-full min-w-0 overflow-x-clip bg-surface-primary text-ink-primary">
             <Preloader />
             <Navbar />
             <AnimatedRoutes />

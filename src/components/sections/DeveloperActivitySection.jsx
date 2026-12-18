@@ -196,9 +196,9 @@ export default function DeveloperActivitySection() {
   return (
     <section
       id="activity"
-      className="flex min-h-[100svh] flex-col justify-center border-t border-hairline bg-surface-primary pb-16 pt-24 sm:pb-20 sm:pt-28"
+      className="flex min-h-[100svh] w-full max-w-full flex-col justify-center overflow-x-clip border-t border-hairline bg-surface-primary pb-16 pt-24 sm:pb-20 sm:pt-28"
     >
-      <div className="mx-auto w-full max-w-6xl px-4 sm:px-6">
+      <div className="mx-auto w-full max-w-6xl min-w-0 px-4 sm:px-6">
         <Reveal>
           <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
             <div>
@@ -283,9 +283,9 @@ export default function DeveloperActivitySection() {
 
         {/* Live Data State */}
         {!state.loading && !state.error && state.profile && (
-          <div className="mt-10 grid gap-6 lg:grid-cols-12">
+          <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-12">
             {/* Left Column: GitHub Profile & Languages */}
-            <div className="space-y-6 lg:col-span-4">
+            <div className="min-w-0 space-y-6 lg:col-span-4">
               <Reveal>
                 <div className="rounded-3xl bg-card-glass p-6">
                   <div className="flex items-center gap-3.5">
@@ -386,7 +386,7 @@ export default function DeveloperActivitySection() {
             </div>
 
             {/* Right Column: Repositories + Public Activity */}
-            <div className="space-y-6 lg:col-span-8">
+            <div className="min-w-0 space-y-6 lg:col-span-8">
               <Reveal delay={0.06}>
                 <div className="rounded-3xl bg-card-glass p-6">
                   <div className="flex items-center justify-between gap-2">

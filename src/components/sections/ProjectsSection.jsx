@@ -51,9 +51,9 @@ export default function ProjectsSection() {
   return (
     <section
       id="projects"
-      className="border-t border-hairline bg-surface-secondary pb-16 pt-24 sm:pb-20 sm:pt-28"
+      className="w-full max-w-full overflow-x-clip border-t border-hairline bg-surface-secondary pb-16 pt-24 sm:pb-20 sm:pt-28"
     >
-      <div className="mx-auto w-full max-w-6xl px-4 sm:px-6">
+      <div className="mx-auto w-full max-w-6xl min-w-0 px-4 sm:px-6">
         {/* Section Heading & Filter Controls */}
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-2xl">
@@ -132,9 +132,9 @@ export default function ProjectsSection() {
                       '--spotlight-card-surface': isDark ? '#0d1324' : '#ffffff',
                     }}
                   >
-                    <article className="relative z-10 grid items-center gap-6 lg:grid-cols-12 lg:gap-8">
+                    <article className="relative z-10 grid grid-cols-1 items-center gap-6 lg:grid-cols-12 lg:gap-8">
                       {/* Interactive 3D Preview — React Bits TiltedCard */}
-                      <div className="lg:col-span-5">
+                      <div className="min-w-0 lg:col-span-5">
                         <TiltedCard
                           containerHeight="216px"
                           containerWidth="100%"
@@ -158,7 +158,7 @@ export default function ProjectsSection() {
                       </div>
 
                       {/* Project Summary, Technologies & Functional Links */}
-                      <div className="flex flex-col lg:col-span-7">
+                      <div className="flex min-w-0 flex-col lg:col-span-7">
                         <div className="flex flex-wrap items-center justify-between gap-2">
                           <div className="flex items-center gap-2">
                             <span className="font-mono text-xs font-semibold text-ink-muted">
