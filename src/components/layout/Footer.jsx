@@ -71,7 +71,7 @@ export default function Footer() {
 
       <div className="mx-auto mt-8 flex max-w-6xl flex-col items-start justify-between gap-2 border-t border-hairline px-4 pt-6 text-xs text-ink-muted sm:flex-row sm:items-center sm:px-6">
         <p>© {CURRENT_YEAR} {PERSONAL_INFO.name}. All rights reserved.</p>
-        <p className="font-mono">Built with React, Tailwind CSS &amp; Framer Motion</p>
+        <p className="font-mono">Built with React &amp; Tailwind CSS</p>
       </div>
     </footer>
   );
