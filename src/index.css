@@ -188,20 +188,44 @@
   }
 }
 
-.animate-hero-orbit-slow {
-  animation: hero-orbit-cw 64s linear infinite;
+.animate-hero-orbit-r1 {
+  animation: hero-orbit-cw 38s linear infinite;
+  will-change: transform;
 }
 
-.animate-hero-orbit-slow-counter {
-  animation: hero-orbit-ccw 64s linear infinite;
+.animate-hero-orbit-r1-counter {
+  animation: hero-orbit-ccw 38s linear infinite;
+  will-change: transform;
 }
 
-.animate-hero-orbit-reverse {
+.animate-hero-orbit-r2 {
   animation: hero-orbit-ccw 52s linear infinite;
+  will-change: transform;
 }
 
-.animate-hero-orbit-reverse-counter {
+.animate-hero-orbit-r2-counter {
   animation: hero-orbit-cw 52s linear infinite;
+  will-change: transform;
+}
+
+.animate-hero-orbit-r3 {
+  animation: hero-orbit-cw 66s linear infinite;
+  will-change: transform;
+}
+
+.animate-hero-orbit-r3-counter {
+  animation: hero-orbit-ccw 66s linear infinite;
+  will-change: transform;
+}
+
+.animate-hero-orbit-r4 {
+  animation: hero-orbit-ccw 82s linear infinite;
+  will-change: transform;
+}
+
+.animate-hero-orbit-r4-counter {
+  animation: hero-orbit-cw 82s linear infinite;
+  will-change: transform;
 }
 
 .animate-hero-float {
@@ -213,10 +237,14 @@
     scroll-behavior: auto;
   }
 
-  .animate-hero-orbit-slow,
-  .animate-hero-orbit-slow-counter,
-  .animate-hero-orbit-reverse,
-  .animate-hero-orbit-reverse-counter,
+  .animate-hero-orbit-r1,
+  .animate-hero-orbit-r1-counter,
+  .animate-hero-orbit-r2,
+  .animate-hero-orbit-r2-counter,
+  .animate-hero-orbit-r3,
+  .animate-hero-orbit-r3-counter,
+  .animate-hero-orbit-r4,
+  .animate-hero-orbit-r4-counter,
   .animate-hero-float {
     animation: none !important;
   }
