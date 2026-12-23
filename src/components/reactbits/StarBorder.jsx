@@ -5,7 +5,7 @@ import { useEffect, useRef } from 'react';
 const ROOT =
   "relative isolate m-0 inline-flex items-center justify-center gap-2 rounded-[var(--star-border-radius)] border-0 px-6 py-3.5 font-medium leading-tight no-underline [background:var(--star-border-surface)] text-[color:var(--star-border-text)] [-webkit-tap-highlight-color:transparent] before:pointer-events-none before:absolute before:inset-0 before:-z-1 before:rounded-[inherit] before:shadow-[inset_0_0_0_var(--star-border-thickness)_var(--star-border-track)] before:content-[''] focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-[color:var(--star-border-track)] disabled:cursor-not-allowed disabled:opacity-50";
 
-const LIGHT = 'pointer-events-none absolute top-[-48px] left-[-48px] -z-1 h-[calc(100%+96px)] w-[calc(100%+96px)]';
+const LIGHT = 'pointer-events-none absolute top-[-32px] left-[-32px] -z-1 h-[calc(100%+64px)] w-[calc(100%+64px)]';
 
 const THEMES = {
   dark: {
@@ -23,7 +23,7 @@ const THEMES = {
 };
 
 const HOVERS = ['lap', 'brighten', 'reveal', 'none'];
-const BLEED = 48;
+const BLEED = 32;
 const LAP = 0.9;
 const TAU = Math.PI * 2;
 const WHITE = [255, 255, 255];
@@ -472,11 +472,11 @@ const StarBorder = ({
         dust.length > 0;
       const moving = Math.abs(state.motion) > 0.05 || cruise !== 0 || state.lap >= 0;
       const showing = state.reveal > 0.002 || revealTarget > 0;
-      if (state.visible && (settling || (moving && showing) || state.hovered)) raf = requestAnimationFrame(frame);
+      if (state.visible && !document.hidden && (settling || (moving && showing) || state.hovered)) raf = requestAnimationFrame(frame);
     };
 
     const wake = () => {
-      if (raf || !alive || !state.visible) return;
+      if (raf || !alive || !state.visible || document.hidden) return;
       last = performance.now();
       raf = requestAnimationFrame(frame);
     };
@@ -530,12 +530,22 @@ const StarBorder = ({
       if (state.visible) wake();
     });
     visibility.observe(root);
+    const onDocVisibility = () => {
+      if (document.hidden && raf) {
+        cancelAnimationFrame(raf);
+        raf = 0;
+      } else if (!document.hidden && state.visible) {
+        wake();
+      }
+    };
+
     root.addEventListener('pointerenter', onEnter);
     root.addEventListener('pointerleave', onLeave);
     root.addEventListener('pointerdown', onDown);
     root.addEventListener('click', onClick);
     root.addEventListener('focus', onFocus);
     root.addEventListener('blur', onBlur);
+    document.addEventListener('visibilitychange', onDocVisibility);
     measure();
 
     return () => {
@@ -550,6 +560,7 @@ const StarBorder = ({
       root.removeEventListener('click', onClick);
       root.removeEventListener('focus', onFocus);
       root.removeEventListener('blur', onBlur);
+      document.removeEventListener('visibilitychange', onDocVisibility);
     };
   }, []);
 

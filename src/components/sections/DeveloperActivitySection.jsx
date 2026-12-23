@@ -223,7 +223,7 @@ export default function DeveloperActivitySection() {
                 onClick={handleRefresh}
                 disabled={state.loading}
                 aria-label="Refresh GitHub activity"
-                className="inline-flex items-center gap-1.5 rounded-xl border border-hairline bg-card-glass px-3.5 py-2 text-xs font-medium text-ink-secondary transition hover:border-blue-500/40 hover:text-ink-primary disabled:opacity-50"
+                className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-hairline bg-card-glass px-3.5 py-2 text-xs font-medium text-ink-secondary transition hover:border-blue-500/40 hover:text-ink-primary disabled:opacity-50 sm:min-h-[38px]"
               >
                 <RefreshCw
                   className={`h-3.5 w-3.5 ${state.loading ? 'animate-spin' : ''}`}
@@ -235,7 +235,7 @@ export default function DeveloperActivitySection() {
                 href={PERSONAL_INFO.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-xl btn-primary-gradient px-4 py-2 text-xs font-semibold text-white transition hover:-translate-y-0.5"
+                className="inline-flex min-h-[44px] items-center gap-2 rounded-xl btn-primary-gradient px-4 py-2 text-xs font-semibold text-white transition hover:-translate-y-0.5 sm:min-h-[38px]"
               >
                 <GithubIcon className="h-3.5 w-3.5" />
                 Open GitHub

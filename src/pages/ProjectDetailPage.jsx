@@ -30,14 +30,14 @@ export default function ProjectDetailPage() {
       document.title = `Project Not Found — ${PERSONAL_INFO.name}`;
     }
     return () => {
-      document.title = `${PERSONAL_INFO.name} — Computer Science Engineer & Full Stack Developer`;
+      document.title = `${PERSONAL_INFO.name} — AI & Full Stack Developer`;
     };
   }, [project]);
 
   if (!project) {
     return (
       <PageTransition>
-        <main className="mx-auto flex min-h-[75vh] max-w-3xl flex-col items-center justify-center px-4 pt-28 text-center">
+        <main id="main-content" tabIndex={-1} className="mx-auto flex min-h-[75vh] max-w-3xl flex-col items-center justify-center px-4 pt-28 text-center focus:outline-none">
           <p className="font-mono text-xs uppercase tracking-[0.22em] text-blue-500 dark:text-cyan-400">
             404 · Case Study Unavailable
           </p>
@@ -63,7 +63,7 @@ export default function ProjectDetailPage() {
 
   return (
     <PageTransition>
-      <main className="relative overflow-hidden pb-24 pt-28 sm:pt-32">
+      <main id="main-content" tabIndex={-1} className="relative overflow-hidden pb-24 pt-28 focus:outline-none sm:pt-32">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 bg-linear-grid [mask-image:radial-gradient(ellipse_at_top,black_35%,transparent_80%)]"
@@ -105,7 +105,7 @@ export default function ProjectDetailPage() {
                         className="inline-flex items-center gap-2 rounded-xl btn-primary-gradient px-4 py-2 text-xs font-semibold text-white transition hover:-translate-y-0.5"
                       >
                         <GithubIcon className="h-4 w-4" />
-                        GitHub Profile
+                        View Repository
                       </a>
                     )}
                     {project.liveUrl && (
@@ -260,11 +260,21 @@ export default function ProjectDetailPage() {
                     </span>
                   ))}
                 </div>
-                {!project.liveUrl && (
-                  <p className="mt-5 border-t border-hairline pt-4 font-mono text-[11px] text-ink-muted">
-                    No public live deployment URL is configured for this
-                    project.
-                  </p>
+                {(!project.githubUrl || !project.liveUrl) && (
+                  <div className="mt-5 space-y-1.5 border-t border-hairline pt-4 font-mono text-[11px] text-ink-muted">
+                    {!project.githubUrl && (
+                      <p>
+                        Public repository link is not yet published for this
+                        project.
+                      </p>
+                    )}
+                    {!project.liveUrl && (
+                      <p>
+                        No public live deployment URL is configured for this
+                        project.
+                      </p>
+                    )}
+                  </div>
                 )}
               </section>
             </Reveal>

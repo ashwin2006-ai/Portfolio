@@ -800,7 +800,7 @@ const createEngine = (root, track, config, setLayout) => {
   root.addEventListener('dragstart', onDragStart);
   root.addEventListener('focusin', onFocusIn);
   root.addEventListener('focusout', onFocusOut);
-  root.addEventListener('scroll', onRootScroll);
+  root.addEventListener('scroll', onRootScroll, { passive: true });
   window.addEventListener('scroll', onScroll, { passive: true });
   query?.addEventListener?.('change', onMotion);
 
@@ -831,7 +831,7 @@ const createEngine = (root, track, config, setLayout) => {
       wake();
     });
   } else {
-    window.addEventListener('resize', refresh);
+    window.addEventListener('resize', refresh, { passive: true });
   }
 
   let intersection = null;

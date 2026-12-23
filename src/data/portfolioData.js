@@ -33,7 +33,7 @@ export const ABOUT_HIGHLIGHTS = [
     id: 'cs-foundation',
     title: 'Computer Science Core',
     description:
-      'Pursuing B.Tech in Computer Science and Engineering (2023–2027, CGPA 7.89/10) with solid grounding in DSA, OOP, DBMS, Operating Systems, and Computer Networks.',
+      'Pursuing B.Tech in Computer Science and Engineering (2023–2027, CGPA 7.39/10) with solid grounding in DSA, OOP, DBMS, Operating Systems, and Computer Networks.',
   },
   {
     id: 'fullstack-microservices',
@@ -63,6 +63,7 @@ export const SKILL_CATEGORIES = [
     accent: 'blue',
     skills: [
       { name: 'Java', detail: 'OOP & Spring Boot services' },
+      { name: 'Python', detail: 'AI & security automation' },
       { name: 'C', detail: 'Procedural & systems basics' },
       { name: 'C++', detail: 'DSA & algorithmic coding' },
       { name: 'JavaScript', detail: 'Full-stack web logic' },
@@ -76,7 +77,9 @@ export const SKILL_CATEGORIES = [
     skills: [
       { name: 'HTML', detail: 'Semantic document structure' },
       { name: 'CSS', detail: 'Responsive grid & layout' },
-      { name: 'JavaScript', detail: 'Interactive client state' },
+      { name: 'React', detail: 'Component-based web UI' },
+      { name: 'Next.js', detail: 'Full-stack React dashboards' },
+      { name: 'Tailwind CSS', detail: 'Utility-first responsive styling' },
     ],
   },
   {
@@ -94,7 +97,7 @@ export const SKILL_CATEGORIES = [
     id: 'database',
     title: 'Database',
     subtitle: 'Relational & NoSQL persistence',
-    accent: 'blue',
+    accent: 'emerald',
     skills: [
       { name: 'MySQL', detail: 'Schemas, joins & subqueries' },
       { name: 'MongoDB', detail: 'Document data modeling' },
@@ -103,9 +106,9 @@ export const SKILL_CATEGORIES = [
   },
   {
     id: 'cs-core',
-    title: 'Core Computer Science',
+    title: 'CS Core',
     subtitle: 'Engineering & systems fundamentals',
-    accent: 'cyan',
+    accent: 'indigo',
     skills: [
       { name: 'DSA', detail: 'Algorithms & data structures' },
       { name: 'OOP', detail: 'Modular class design' },
@@ -125,6 +128,7 @@ export const SKILL_CATEGORIES = [
       { name: 'VS Code', detail: 'Web & Node development' },
       { name: 'Eclipse', detail: 'Java & Spring development' },
       { name: 'Docker', detail: 'Containerized deployments' },
+      { name: 'Kubernetes', detail: 'Container orchestration' },
     ],
   },
 ];
@@ -170,7 +174,7 @@ export const PROJECTS = [
       'Built during a 24-hour AI hackathon',
     ],
     technologies: ['Python', 'JavaScript', 'AI Applications', 'Git', 'GitHub'],
-    githubUrl: 'https://github.com/ashwin2006-ai',
+    githubUrl: null,
     liveUrl: null,
     thumbnailType: 'agentverse',
     accentColor: 'purple',

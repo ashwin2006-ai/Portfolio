@@ -19,12 +19,25 @@ export default function Navbar() {
   const { theme, toggleTheme } = useTheme();
   const [activeSection, setActiveSection] = useState('top');
   const [scrolledDown, setScrolledDown] = useState(false);
+  const [isMobile, setIsMobile] = useState(() =>
+    typeof window !== 'undefined'
+      ? window.matchMedia('(max-width: 767px)').matches
+      : false
+  );
   const location = useLocation();
   const navigate = useNavigate();
 
   const isHomePage = location.pathname === '/';
   const isDark = theme === 'dark';
   const isNavbarVisible = !isHomePage || scrolledDown;
+
+  useEffect(() => {
+    const mq = window.matchMedia('(max-width: 767px)');
+    const onChange = (event) => setIsMobile(event.matches);
+    onChange(mq);
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
+  }, []);
 
   useEffect(() => {
     let rafId = 0;
@@ -168,8 +181,8 @@ export default function Navbar() {
           </a>
         </Magnet>
 
-        {/* Center (Desktop) / Right Toggle (Mobile): React Bits PillNav */}
-        <div className="order-last flex min-w-0 flex-1 justify-end md:order-none md:justify-center">
+        {/* Center (Desktop) / Extreme Right Toggle (Mobile): React Bits PillNav */}
+        <div className="order-last flex shrink-0 items-center justify-end md:order-none md:min-w-0 md:flex-1 md:justify-center">
           <PillNav
             items={NAV_ITEMS}
             activeHref={isHomePage ? `#${activeSection}` : ''}
@@ -185,14 +198,14 @@ export default function Navbar() {
             barColor={
               isDark ? 'rgba(15, 23, 42, 0.72)' : 'rgba(248, 250, 252, 0.9)'
             }
-            collapse="auto"
+            collapse={isMobile ? 'always' : 'auto'}
             ariaLabel="Primary Navigation"
-            className="!static md:!relative"
+            className="!static data-[collapsed]:!w-auto data-[collapsed]:!justify-end md:!relative"
           />
         </div>
 
         {/* Right: Magnetic Theme Toggle */}
-        <div className="flex shrink-0 items-center">
+        <div className="ml-auto flex shrink-0 items-center md:ml-0">
           <Magnet padding={36} magnetStrength={3.5} scale={1.06}>
             <button
               type="button"

@@ -46,7 +46,7 @@ export default function Footer() {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="GitHub profile"
-            className="flex h-10 w-10 items-center justify-center rounded-xl border border-hairline bg-card-glass text-ink-secondary transition hover:border-blue-500/40 hover:text-ink-primary"
+            className="flex h-11 w-11 items-center justify-center rounded-xl border border-hairline bg-card-glass text-ink-secondary transition hover:border-blue-500/40 hover:text-ink-primary"
           >
             <GithubIcon className="h-4 w-4" />
           </a>
@@ -55,14 +55,14 @@ export default function Footer() {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="LinkedIn profile"
-            className="flex h-10 w-10 items-center justify-center rounded-xl border border-hairline bg-card-glass text-ink-secondary transition hover:border-blue-500/40 hover:text-ink-primary"
+            className="flex h-11 w-11 items-center justify-center rounded-xl border border-hairline bg-card-glass text-ink-secondary transition hover:border-blue-500/40 hover:text-ink-primary"
           >
             <LinkedinIcon className="h-4 w-4" />
           </a>
           <a
             href={`mailto:${PERSONAL_INFO.email}`}
             aria-label="Send email"
-            className="flex h-10 w-10 items-center justify-center rounded-xl border border-hairline bg-card-glass text-ink-secondary transition hover:border-blue-500/40 hover:text-ink-primary"
+            className="flex h-11 w-11 items-center justify-center rounded-xl border border-hairline bg-card-glass text-ink-secondary transition hover:border-blue-500/40 hover:text-ink-primary"
           >
             <Mail className="h-4 w-4" />
           </a>

@@ -323,7 +323,7 @@ export default function ContactSection() {
                           <button
                             type="button"
                             onClick={() => handleCopy(PERSONAL_INFO.email, 'email')}
-                            className="inline-flex items-center gap-1 rounded-lg px-2 py-1 font-mono text-[11px] text-ink-secondary transition hover:bg-blue-500/10 hover:text-ink-primary"
+                            className="-my-2 -mr-2 inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-1 rounded-lg px-2.5 py-1 font-mono text-[11px] text-ink-secondary transition hover:bg-blue-500/10 hover:text-ink-primary sm:min-h-[32px]"
                           >
                             {copiedField === 'email' ? (
                               <>
@@ -355,7 +355,7 @@ export default function ContactSection() {
                           <button
                             type="button"
                             onClick={() => handleCopy(PERSONAL_INFO.phone, 'phone')}
-                            className="inline-flex items-center gap-1 rounded-lg px-2 py-1 font-mono text-[11px] text-ink-secondary transition hover:bg-blue-500/10 hover:text-ink-primary"
+                            className="-my-2 -mr-2 inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-1 rounded-lg px-2.5 py-1 font-mono text-[11px] text-ink-secondary transition hover:bg-blue-500/10 hover:text-ink-primary sm:min-h-[32px]"
                           >
                             {copiedField === 'phone' ? (
                               <>
@@ -415,7 +415,7 @@ export default function ContactSection() {
                       <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4 lg:grid-cols-2">
                         <a
                           href={directEmailHref}
-                          className="flex items-center justify-center gap-2 rounded-xl border border-hairline bg-surface-primary/75 px-3 py-2.5 text-xs font-semibold text-ink-primary transition hover:border-blue-500/45 hover:text-blue-600 dark:hover:text-cyan-400"
+                          className="flex min-h-[44px] items-center justify-center gap-2 rounded-xl border border-hairline bg-surface-primary/75 px-3 py-2.5 text-xs font-semibold text-ink-primary transition hover:border-blue-500/45 hover:text-blue-600 dark:hover:text-cyan-400"
                         >
                           <Mail className="h-3.5 w-3.5 text-blue-500" />
                           Email Me
@@ -425,7 +425,7 @@ export default function ContactSection() {
                           href={PERSONAL_INFO.github}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="flex items-center justify-center gap-2 rounded-xl border border-hairline bg-surface-primary/75 px-3 py-2.5 text-xs font-semibold text-ink-primary transition hover:border-blue-500/45 hover:text-blue-600 dark:hover:text-cyan-400"
+                          className="flex min-h-[44px] items-center justify-center gap-2 rounded-xl border border-hairline bg-surface-primary/75 px-3 py-2.5 text-xs font-semibold text-ink-primary transition hover:border-blue-500/45 hover:text-blue-600 dark:hover:text-cyan-400"
                         >
                           <GithubIcon className="h-3.5 w-3.5" />
                           GitHub
@@ -435,7 +435,7 @@ export default function ContactSection() {
                           href={PERSONAL_INFO.linkedin}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="flex items-center justify-center gap-2 rounded-xl border border-hairline bg-surface-primary/75 px-3 py-2.5 text-xs font-semibold text-ink-primary transition hover:border-blue-500/45 hover:text-blue-600 dark:hover:text-cyan-400"
+                          className="flex min-h-[44px] items-center justify-center gap-2 rounded-xl border border-hairline bg-surface-primary/75 px-3 py-2.5 text-xs font-semibold text-ink-primary transition hover:border-blue-500/45 hover:text-blue-600 dark:hover:text-cyan-400"
                         >
                           <LinkedinIcon className="h-3.5 w-3.5 text-blue-500" />
                           LinkedIn
@@ -447,7 +447,7 @@ export default function ContactSection() {
                             target="_blank"
                             rel="noopener noreferrer"
                             title="View Resume (PDF)"
-                            className="flex items-center justify-center gap-2 rounded-xl border border-hairline bg-surface-primary/75 px-3 py-2.5 text-xs font-semibold text-ink-primary transition hover:border-blue-500/45 hover:text-blue-600 dark:hover:text-cyan-400"
+                            className="flex min-h-[44px] items-center justify-center gap-2 rounded-xl border border-hairline bg-surface-primary/75 px-3 py-2.5 text-xs font-semibold text-ink-primary transition hover:border-blue-500/45 hover:text-blue-600 dark:hover:text-cyan-400"
                           >
                             <FileText className="h-3.5 w-3.5 shrink-0 text-cyan-500" />
                             <span>Resume</span>

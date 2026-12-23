@@ -1,18 +1,62 @@
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowRight, CheckCircle2, ExternalLink, X } from 'lucide-react';
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { GithubIcon } from './BrandIcons';
 import ProjectThumbnail from './ProjectThumbnail';
 
+const FOCUSABLE_SELECTOR =
+  'a[href], button:not([disabled]), textarea:not([disabled]), input:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])';
+
 export default function ProjectModal({ project, onClose }) {
+  const dialogRef = useRef(null);
+  const closeBtnRef = useRef(null);
+  const previousFocusRef = useRef(null);
+
   useEffect(() => {
     if (!project) return undefined;
+
+    previousFocusRef.current =
+      document.activeElement instanceof HTMLElement
+        ? document.activeElement
+        : null;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
+    const rafId = requestAnimationFrame(() => {
+      closeBtnRef.current?.focus();
+    });
+
     const onKeyDown = (e) => {
-      if (e.key === 'Escape') onClose();
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        onClose();
+        return;
+      }
+      if (e.key === 'Tab' && dialogRef.current) {
+        const focusables = [
+          ...dialogRef.current.querySelectorAll(FOCUSABLE_SELECTOR),
+        ];
+        if (focusables.length === 0) return;
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
     };
+
     window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
+    return () => {
+      cancelAnimationFrame(rafId);
+      window.removeEventListener('keydown', onKeyDown);
+      document.body.style.overflow = prevOverflow;
+      previousFocusRef.current?.focus?.();
+    };
   }, [project, onClose]);
 
   return (
@@ -29,6 +73,7 @@ export default function ProjectModal({ project, onClose }) {
           aria-labelledby="project-modal-title"
         >
           <motion.div
+            ref={dialogRef}
             initial={{ opacity: 0, scale: 0.96, y: 16 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.96, y: 16 }}
@@ -37,10 +82,11 @@ export default function ProjectModal({ project, onClose }) {
             className="relative max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-3xl border border-hairline-strong bg-surface-primary shadow-2xl"
           >
             <button
+              ref={closeBtnRef}
               type="button"
               onClick={onClose}
               aria-label="Close project details"
-              className="absolute right-4 top-4 z-10 flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-slate-950/75 text-white transition hover:bg-slate-900"
+              className="absolute right-4 top-4 z-10 flex h-11 w-11 items-center justify-center rounded-full border border-white/15 bg-slate-950/75 text-white transition hover:bg-slate-900"
             >
               <X className="h-4 w-4" />
             </button>
@@ -117,8 +163,14 @@ export default function ProjectModal({ project, onClose }) {
                     className="inline-flex items-center gap-2 rounded-xl border border-hairline-strong bg-card-glass px-4 py-2.5 text-sm font-semibold text-ink-primary transition hover:border-blue-500/40"
                   >
                     <GithubIcon className="h-4 w-4" />
-                    GitHub
+                    View Repository
                   </a>
+                )}
+
+                {!project.githubUrl && (
+                  <span className="font-mono text-xs text-ink-muted">
+                    Repository not yet published publicly.
+                  </span>
                 )}
 
                 {project.liveUrl ? (

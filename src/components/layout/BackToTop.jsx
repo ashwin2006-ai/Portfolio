@@ -6,12 +6,24 @@ export default function BackToTop() {
   const [show, setShow] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => {
-      setShow(window.scrollY > 460);
+    let rafId = 0;
+
+    const update = () => {
+      rafId = 0;
+      const shouldShow = window.scrollY > 460;
+      setShow((prev) => (prev === shouldShow ? prev : shouldShow));
     };
+
+    const onScroll = () => {
+      if (!rafId) rafId = window.requestAnimationFrame(update);
+    };
+
     window.addEventListener('scroll', onScroll, { passive: true });
-    onScroll();
-    return () => window.removeEventListener('scroll', onScroll);
+    update();
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      if (rafId) window.cancelAnimationFrame(rafId);
+    };
   }, []);
 
   const scrollToTop = () => {

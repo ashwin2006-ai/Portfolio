@@ -82,7 +82,7 @@ export default function ProjectsSection() {
                 role="tab"
                 aria-selected={activeFilter === filter}
                 onClick={() => setActiveFilter(filter)}
-                className={`rounded-xl px-3.5 py-1.5 text-xs font-semibold transition ${
+                className={`min-h-[44px] min-w-[44px] rounded-xl px-3.5 py-1.5 text-xs font-semibold transition sm:min-h-[36px] ${
                   activeFilter === filter
                     ? 'btn-primary-gradient text-white shadow-sm'
                     : 'border border-hairline bg-card-glass text-ink-secondary hover:border-blue-500/35 hover:text-ink-primary'
@@ -175,7 +175,7 @@ export default function ProjectsSection() {
                           <button
                             type="button"
                             onClick={() => setSelectedProject(project)}
-                            className="inline-flex items-center gap-1 font-mono text-xs font-medium text-ink-muted transition hover:text-blue-600 dark:hover:text-cyan-400"
+                            className="-my-2 -mr-2 inline-flex min-h-[44px] items-center gap-1 rounded-lg px-2 font-mono text-xs font-medium text-ink-muted transition hover:text-blue-600 sm:min-h-[36px] dark:hover:text-cyan-400"
                           >
                             Quick View
                             <ArrowUpRight className="h-3.5 w-3.5" />
@@ -229,10 +229,10 @@ export default function ProjectsSection() {
                               href={project.githubUrl}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="inline-flex items-center gap-1.5 rounded-xl border border-hairline-strong bg-surface-primary px-3.5 py-2 text-xs font-semibold text-ink-primary transition hover:border-blue-500/45 hover:text-blue-600 dark:hover:text-cyan-400"
+                              className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-hairline-strong bg-surface-primary px-3.5 py-2 text-xs font-semibold text-ink-primary transition hover:border-blue-500/45 sm:min-h-[38px] hover:text-blue-600 dark:hover:text-cyan-400"
                             >
                               <GithubIcon className="h-3.5 w-3.5" />
-                              GitHub
+                              View Repository
                             </a>
                           )}
 
@@ -250,7 +250,7 @@ export default function ProjectsSection() {
 
                           <Link
                             to={`/projects/${project.slug}`}
-                            className="ml-auto inline-flex items-center gap-1.5 rounded-xl btn-primary-gradient px-4 py-2 text-xs font-semibold text-white transition hover:-translate-y-0.5"
+                            className="ml-auto inline-flex min-h-[44px] items-center gap-1.5 rounded-xl btn-primary-gradient px-4 py-2 text-xs font-semibold text-white transition hover:-translate-y-0.5 sm:min-h-[38px]"
                           >
                             View Details
                             <ArrowUpRight className="h-3.5 w-3.5" />

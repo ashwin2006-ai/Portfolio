@@ -41,6 +41,12 @@ export default function App() {
       <MotionConfig reducedMotion="user">
         <BrowserRouter>
           <div className="min-h-screen w-full max-w-full min-w-0 overflow-x-clip bg-surface-primary text-ink-primary">
+            <a
+              href="#main-content"
+              className="skip-link inline-flex min-h-[44px] items-center rounded-xl bg-blue-600 px-4 py-2 text-sm font-semibold text-white shadow-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-white dark:bg-cyan-500 dark:text-slate-950"
+            >
+              Skip to main content
+            </a>
             <Preloader />
             <Navbar />
             <AnimatedRoutes />

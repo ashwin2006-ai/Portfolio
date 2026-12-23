@@ -5,7 +5,7 @@ import PageTransition from '../components/ui/PageTransition';
 export default function NotFoundPage() {
   return (
     <PageTransition>
-      <main className="relative flex min-h-[82vh] items-center justify-center overflow-hidden px-4 pt-24">
+      <main id="main-content" tabIndex={-1} className="relative flex min-h-[82vh] items-center justify-center overflow-hidden px-4 pt-24 focus:outline-none">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 bg-linear-grid [mask-image:radial-gradient(ellipse_at_center,black_35%,transparent_75%)]"

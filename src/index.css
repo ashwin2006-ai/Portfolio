@@ -84,6 +84,15 @@
     background: rgba(37, 99, 235, 0.22);
     color: inherit;
   }
+
+  :where(a, button, input, textarea, select, [tabindex]:not([tabindex='-1'])):focus-visible {
+    outline: 2px solid var(--accent-blue);
+    outline-offset: 2px;
+  }
+
+  .dark :where(a, button, input, textarea, select, [tabindex]:not([tabindex='-1'])):focus-visible {
+    outline-color: #38bdf8;
+  }
 }
 
 .bg-surface-primary {
@@ -178,8 +187,26 @@
   background: rgba(37, 99, 235, 0.6);
 }
 
+.skip-link {
+  position: fixed;
+  left: 1rem;
+  top: 1rem;
+  z-index: 100;
+  transform: translateY(-200%);
+  transition: transform 0.15s ease;
+}
+
+.skip-link:focus,
+.skip-link:focus-visible {
+  transform: translateY(0);
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  .skip-link {
+    transition: none;
   }
 }

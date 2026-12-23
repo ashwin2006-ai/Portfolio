@@ -113,11 +113,11 @@ export default function ProjectThumbnail({ type }) {
             </span>
           </div>
 
-          <div className="flex items-center justify-between gap-2">
+          <div className="flex items-stretch justify-between gap-2">
             {['Prompt Input', 'Task Planner', 'AI Execution'].map((node, idx) => (
               <div
                 key={node}
-                className="flex-1 rounded-xl border border-purple-400/25 bg-slate-950/65 p-2.5 text-center"
+                className="flex flex-1 flex-col justify-center rounded-xl border border-purple-400/25 bg-slate-950/65 p-2.5 text-center"
               >
                 <span className="font-mono text-[9px] text-purple-300">
                   0{idx + 1}

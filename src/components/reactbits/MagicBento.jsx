@@ -987,7 +987,7 @@ const MagicBento = ({
     };
 
     const wake = () => {
-      if (raf || !visible) return;
+      if (raf || !visible || document.hidden) return;
       last = performance.now();
       raf = requestAnimationFrame(frame);
     };
@@ -999,6 +999,7 @@ const MagicBento = ({
     };
 
     const onPointerMove = event => {
+      if (!visible || document.hidden) return;
       pointer.x = event.clientX;
       pointer.y = event.clientY;
       pointer.inside = true;
@@ -1059,7 +1060,7 @@ const MagicBento = ({
 
     const onScroll = () => {
       dirty = true;
-      wake();
+      if (visible && !document.hidden) wake();
     };
 
     const resizeObserver = new ResizeObserver(() => {
@@ -1128,6 +1129,16 @@ const MagicBento = ({
     });
     visibility.observe(root);
 
+    const onVisibility = () => {
+      if (document.hidden && raf) {
+        cancelAnimationFrame(raf);
+        raf = 0;
+      } else if (!document.hidden && visible) {
+        dirty = true;
+        wake();
+      }
+    };
+
     window.addEventListener('pointermove', onPointerMove, { passive: true });
     window.addEventListener('pointerdown', onPointerDown, { passive: true });
     window.addEventListener('pointerup', release, { passive: true });
@@ -1135,6 +1146,7 @@ const MagicBento = ({
     window.addEventListener('scroll', onScroll, { passive: true, capture: true });
     window.addEventListener('resize', onScroll, { passive: true });
     document.addEventListener('pointerout', onPointerOut);
+    document.addEventListener('visibilitychange', onVisibility);
     root.addEventListener('click', onClick);
     root.addEventListener('keydown', onKeyDown);
 
@@ -1166,6 +1178,7 @@ const MagicBento = ({
       window.removeEventListener('scroll', onScroll, { capture: true });
       window.removeEventListener('resize', onScroll);
       document.removeEventListener('pointerout', onPointerOut);
+      document.removeEventListener('visibilitychange', onVisibility);
       root.removeEventListener('click', onClick);
       root.removeEventListener('keydown', onKeyDown);
       engineRef.current = null;
