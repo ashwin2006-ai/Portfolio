@@ -13,12 +13,12 @@ export default function AboutSection() {
   return (
     <section
       id="about"
-      className="flex min-h-[100svh] w-full max-w-full flex-col justify-center overflow-x-clip border-t border-hairline bg-surface-secondary pb-16 pt-24 sm:pb-20 sm:pt-28"
+      className="flex w-full max-w-full flex-col justify-center overflow-x-clip border-t border-hairline bg-surface-secondary pb-14 pt-20 sm:pb-20 sm:pt-28 md:min-h-[100svh]"
     >
       <div className="mx-auto w-full max-w-6xl min-w-0 px-4 sm:px-6">
         <Reveal>
-          <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
-            <div>
+          <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between md:gap-8">
+            <div className="min-w-0 flex-1">
               <p className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-blue-600 dark:text-cyan-400">
                 01 / About Me
               </p>
@@ -26,8 +26,11 @@ export default function AboutSection() {
                 Focused on scalable backends, full-stack systems, and applied AI.
               </h2>
             </div>
-            <p className="font-mono text-xs text-ink-muted">
-              {PERSONAL_INFO.education.degree} · {PERSONAL_INFO.education.period}
+            <p className="font-mono text-xs leading-relaxed text-ink-muted md:shrink-0 md:text-right">
+              <span>{PERSONAL_INFO.education.degree}</span>
+              <span className="hidden md:inline"><br /></span>
+              <span className="md:hidden"> · </span>
+              <span className="whitespace-nowrap">{PERSONAL_INFO.education.period}</span>
             </p>
           </div>
         </Reveal>

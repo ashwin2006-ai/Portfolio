@@ -1,16 +1,39 @@
 import { Mail, MapPin } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { GithubIcon, LinkedinIcon } from '../ui/BrandIcons';
 import { NAV_LINKS, PERSONAL_INFO } from '../../data/portfolioData';
 
 const CURRENT_YEAR = new Date().getFullYear();
 
 export default function Footer() {
+  const location = useLocation();
+  const navigate = useNavigate();
+  const isHomePage = location.pathname === '/';
+
+  const handleNavClick = (event, href) => {
+    event.preventDefault();
+    const id = href.replace('#', '');
+
+    if (!isHomePage) {
+      navigate(`/${href}`);
+      return;
+    }
+
+    if (id === 'top') {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+
+    const target = document.getElementById(id);
+    if (target) {
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  };
 
   return (
-    <footer className="w-full max-w-full overflow-x-clip border-t border-hairline bg-surface-primary py-12">
-      <div className="mx-auto flex w-full max-w-6xl min-w-0 flex-col gap-8 px-4 sm:px-6 md:flex-row md:items-center md:justify-between">
-        <div className="space-y-2">
+    <footer className="w-full max-w-full overflow-x-clip border-t border-hairline bg-surface-primary py-10 sm:py-12">
+      <div className="mx-auto flex w-full max-w-6xl min-w-0 flex-col gap-7 px-4 sm:px-6 lg:flex-row lg:items-center lg:justify-between lg:gap-6">
+        <div className="shrink-0 space-y-2 lg:max-w-xs">
           <div className="flex items-center gap-2.5">
             <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-hairline-strong bg-card-glass font-display text-xs font-bold text-ink-primary">
               {PERSONAL_INFO.monogram}
@@ -19,28 +42,32 @@ export default function Footer() {
               {PERSONAL_INFO.name}
             </span>
           </div>
-          <p className="max-w-md text-sm text-ink-secondary">
+          <p className="max-w-sm text-sm text-ink-secondary">
             {PERSONAL_INFO.identity}
           </p>
           <p className="inline-flex items-center gap-1.5 text-xs text-ink-muted">
-            <MapPin className="h-3.5 w-3.5 text-cyan-500" />
+            <MapPin className="h-3.5 w-3.5 shrink-0 text-cyan-500" />
             {PERSONAL_INFO.location}
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-ink-secondary">
+        <nav
+          aria-label="Footer navigation"
+          className="flex flex-wrap items-center gap-x-4 gap-y-2.5 text-sm text-ink-secondary lg:flex-nowrap lg:justify-center lg:gap-x-5"
+        >
           {NAV_LINKS.map((link) => (
             <Link
               key={link.href}
               to={`/${link.href}`}
-              className="transition hover:text-ink-primary"
+              onClick={(event) => handleNavClick(event, link.href)}
+              className="whitespace-nowrap transition hover:text-ink-primary"
             >
               {link.label}
             </Link>
           ))}
-        </div>
+        </nav>
 
-        <div className="flex items-center gap-3">
+        <div className="flex shrink-0 items-center gap-3">
           <a
             href={PERSONAL_INFO.github}
             target="_blank"

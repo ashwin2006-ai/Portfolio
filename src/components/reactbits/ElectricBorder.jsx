@@ -48,7 +48,8 @@ const buildRoundedOutline = (width, height, radius, stepPx = 18) => {
   let total = 0;
   for (const seg of segments) {
     if (seg.len <= 0.1) continue;
-    const count = Math.max(2, Math.ceil(seg.len / stepPx));
+    const minSteps = seg.type === 'arc' ? 6 : 2;
+    const count = Math.max(minSteps, Math.ceil(seg.len / stepPx));
     for (let i = 0; i < count; i++) {
       const t = i / count;
       if (seg.type === 'line') {
@@ -271,26 +272,37 @@ const ElectricBorder = ({
         );
       }
 
-      // Optional bright traveling highlight arc
+      // Optional bright traveling highlight arc (faded smoothly at both ends to prevent corner seam artifacts)
       if (s.arcs > 0 && !reduced) {
         const { points } = state.outline;
         const count = points.length;
-        const arcLen = Math.max(6, Math.round(count * 0.14));
-        const head = Math.floor(((state.time * 0.18) % 1) * count);
-        ctx.beginPath();
+        const arcLen = Math.max(8, Math.round(count * 0.12));
+        const head = ((state.time * 0.18) % 1) * count;
+        const startIdx = Math.floor(head);
+        const arcPts = [];
         for (let i = 0; i < arcLen; i++) {
-          const pt = points[(head + i) % count];
-          const jitter = waveNoise(pt.dist, state.time * 2.2, 23.1) * baseAmp * 0.65;
-          const x = state.margin + pt.x + pt.nx * (s.offset + jitter);
-          const y = state.margin + pt.y + pt.ny * (s.offset + jitter);
-          if (i === 0) ctx.moveTo(x, y);
-          else ctx.lineTo(x, y);
+          const pt = points[(startIdx + i) % count];
+          const jitter = waveNoise(pt.dist, state.time * 2.2, 23.1) * baseAmp * 0.55;
+          arcPts.push({
+            x: state.margin + pt.x + pt.nx * (s.offset + jitter),
+            y: state.margin + pt.y + pt.ny * (s.offset + jitter),
+          });
         }
-        ctx.strokeStyle = rgba(
-          s.light ? state.baseRgb : [255, 255, 255],
-          (s.light ? 0.55 : 0.78) * master
-        );
-        ctx.lineWidth = s.thickness * 1.15;
+        const first = arcPts[0];
+        const lastPt = arcPts[arcPts.length - 1];
+        const grad = ctx.createLinearGradient(first.x, first.y, lastPt.x, lastPt.y);
+        const arcColor = s.light ? state.baseRgb : [255, 255, 255];
+        const arcPeak = (s.light ? 0.52 : 0.72) * master;
+        grad.addColorStop(0, rgba(arcColor, 0));
+        grad.addColorStop(0.5, rgba(arcColor, arcPeak));
+        grad.addColorStop(1, rgba(arcColor, 0));
+        ctx.beginPath();
+        arcPts.forEach((p, idx) => {
+          if (idx === 0) ctx.moveTo(p.x, p.y);
+          else ctx.lineTo(p.x, p.y);
+        });
+        ctx.strokeStyle = grad;
+        ctx.lineWidth = s.thickness * 1.1;
         ctx.stroke();
       }
     };
@@ -347,7 +359,7 @@ const ElectricBorder = ({
         width,
         height,
         settingsRef.current.borderRadius,
-        narrow ? 24 : 18
+        narrow ? 12 : 16
       );
       canvas.width = Math.max(1, Math.round((width + margin * 2) * dpr));
       canvas.height = Math.max(1, Math.round((height + margin * 2) * dpr));

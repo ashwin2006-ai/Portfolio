@@ -88,7 +88,7 @@ export default function ProjectDetailPage() {
           {/* Header Card */}
           <Reveal className="mt-6">
             <div className="overflow-hidden rounded-3xl border border-hairline-strong bg-card-glass shadow-2xl">
-              <ProjectThumbnail type={project.thumbnailType} />
+              <ProjectThumbnail type={project.thumbnailType} variant="banner" />
               <div className="p-6 sm:p-8">
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <span className="inline-flex items-center gap-1.5 rounded-full border border-hairline bg-blue-500/10 px-3 py-1 font-mono text-xs font-medium text-blue-600 dark:text-cyan-300">

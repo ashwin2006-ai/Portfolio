@@ -1,13 +1,18 @@
 import { useEffect, useState } from 'react';
 import { ThemeContext } from './ThemeContext';
 
-const SESSION_STORAGE_KEY = 'ashwin-portfolio-theme';
+const STORAGE_KEY = 'ashwin-portfolio-theme';
 
 function getInitialTheme() {
   if (typeof window === 'undefined') return 'light';
   try {
-    localStorage.removeItem(SESSION_STORAGE_KEY);
-    const sessionTheme = sessionStorage.getItem(SESSION_STORAGE_KEY);
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved === 'dark' || saved === 'light') return saved;
+  } catch {
+    // Ignore localStorage failures in restricted browsing modes
+  }
+  try {
+    const sessionTheme = sessionStorage.getItem(STORAGE_KEY);
     return sessionTheme === 'dark' ? 'dark' : 'light';
   } catch {
     return 'light';
@@ -28,7 +33,12 @@ export function ThemeProvider({ children }) {
     }
 
     try {
-      sessionStorage.setItem(SESSION_STORAGE_KEY, theme);
+      localStorage.setItem(STORAGE_KEY, theme);
+    } catch {
+      // Fallback to sessionStorage if localStorage is unavailable
+    }
+    try {
+      sessionStorage.setItem(STORAGE_KEY, theme);
     } catch {
       // Ignore storage failures in restricted browsing modes
     }

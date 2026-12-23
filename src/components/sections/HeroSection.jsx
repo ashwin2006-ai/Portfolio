@@ -106,7 +106,7 @@ const RING_3_ICONS = [
     path: siCss.path,
     lightColor: '#4F46E5',
     darkColor: '#818CF8',
-    angle: 135,
+    angle: 50,
     size: 'md',
     floatDuration: 5.7,
     floatY: -5,
@@ -194,7 +194,7 @@ export default function HeroSection() {
   return (
     <section
       id="top"
-      className="relative flex min-h-[100svh] w-full max-w-full min-w-0 flex-col justify-between overflow-x-clip bg-gradient-to-b from-[#f6f9ff] via-white to-[#f5f3ff] pb-8 pt-16 dark:from-[#091229] dark:via-[#05070e] dark:to-[#09081a] sm:pb-10 sm:pt-20 md:pt-28"
+      className="relative flex min-h-[100svh] w-full max-w-full min-w-0 flex-col justify-between overflow-x-clip bg-gradient-to-b from-[#f6f9ff] via-white to-[#f5f3ff] pb-4 pt-12 dark:from-[#091229] dark:via-[#05070e] dark:to-[#09081a] sm:pb-10 sm:pt-20 md:pt-28"
     >
       {/* Subtle architectural grid & Arctic Aurora glow */}
       <div
@@ -209,16 +209,16 @@ export default function HeroSection() {
       {/* React Bits LightTunnel interactive background */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-[1]">
         <LightTunnel
-          cableColor={isDark ? '#38BDF8' : '#0EA5E9'}
-          pulseColor={isDark ? '#A78BFA' : '#6366F1'}
-          tunnelColor={isDark ? '#2563EB' : '#3B82F6'}
-          tunnelOpacity={isDark ? 0.18 : 0.12}
+          cableColor={isDark ? '#38BDF8' : '#0284C7'}
+          pulseColor={isDark ? '#A78BFA' : '#4F46E5'}
+          tunnelColor={isDark ? '#2563EB' : '#1D4ED8'}
+          tunnelOpacity={isDark ? 0.18 : 0.24}
           cableCount={56}
           pulseDensity={0.5}
           flowDirection="inward"
           fadeNear={0.55}
           fadeFar={2}
-          opacity={isDark ? 0.72 : 0.45}
+          opacity={isDark ? 0.72 : 0.78}
           lightMode={!isDark}
           mouseInteraction
           clickSurge
@@ -238,13 +238,13 @@ export default function HeroSection() {
           className="flex w-full flex-col items-center md:static"
         >
           {/* Availability Indicator */}
-          <div className="relative z-10 mb-4 inline-flex max-w-full items-center gap-2 rounded-full border border-hairline-strong bg-card-glass px-3.5 py-1.5 text-xs font-medium text-ink-secondary md:mb-0">
+          <div className="relative z-10 mb-2.5 inline-flex max-w-full items-center gap-2 rounded-full border border-hairline-strong bg-card-glass px-3 py-1 text-[11px] font-medium text-ink-secondary sm:mb-4 sm:px-3.5 sm:py-1.5 sm:text-xs md:mb-0">
             <span className="h-2 w-2 shrink-0 rounded-full bg-emerald-500" />
             <span>{PERSONAL_INFO.availability}</span>
           </div>
 
           {/* Orbital Stage around central ASHWIN heading */}
-          <div className="relative mx-auto flex aspect-square w-[clamp(280px,86vw,376px)] items-center justify-center md:static md:aspect-auto md:h-auto md:w-full">
+          <div className="relative mx-auto flex aspect-square w-[clamp(256px,82vw,376px)] items-center justify-center md:static md:aspect-auto md:h-auto md:w-full">
             {/* Concentric Orbital Rings & 7 Floating Tech Icons */}
             <div
               aria-hidden="true"
@@ -310,29 +310,29 @@ export default function HeroSection() {
             {/* Central Readability Scrim so ASHWIN heading stays crisp & unobstructed */}
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-0 z-[3] bg-[radial-gradient(circle_at_50%_50%,rgba(255,255,255,0.9)_0%,rgba(246,249,255,0.68)_30%,transparent_58%)] dark:bg-[radial-gradient(circle_at_50%_50%,rgba(5,7,14,0.88)_0%,rgba(5,7,14,0.64)_30%,transparent_58%)]"
+              className="pointer-events-none absolute inset-0 z-[3] bg-[radial-gradient(circle_at_50%_50%,rgba(255,255,255,0.82)_0%,rgba(246,249,255,0.48)_26%,transparent_50%)] dark:bg-[radial-gradient(circle_at_50%_50%,rgba(5,7,14,0.88)_0%,rgba(5,7,14,0.64)_30%,transparent_58%)]"
             />
 
             {/* Visually Dominant Name + Role inside Inner Halo */}
-            <div className="relative z-10 flex max-w-[144px] flex-col items-center min-[375px]:max-w-[172px] md:max-w-4xl">
+            <div className="relative z-10 flex max-w-[164px] flex-col items-center min-[375px]:max-w-[186px] md:max-w-4xl">
               <h1 className="bg-gradient-to-br from-slate-900 via-blue-700 to-violet-600 bg-clip-text font-display text-[1.6rem] font-extrabold leading-[1.04] tracking-tight text-transparent min-[375px]:text-[1.95rem] min-[414px]:text-[2.15rem] sm:text-5xl md:mt-8 md:text-7xl lg:text-[5.25rem] dark:from-white dark:via-blue-200 dark:to-cyan-300">
                 {PERSONAL_INFO.name}
               </h1>
 
               {/* Animated Professional Role */}
-              <div className="mt-2 flex min-h-[1.75rem] items-center justify-center font-mono text-[11px] font-semibold text-blue-600 min-[375px]:text-xs sm:text-base md:mt-6 md:min-h-[2rem] md:text-xl dark:text-cyan-400">
+              <div className="mt-1.5 flex min-h-[1.75rem] items-center justify-center font-mono text-[10.5px] font-semibold leading-tight text-blue-600 min-[375px]:text-xs sm:mt-2 sm:text-base md:mt-6 md:min-h-[2rem] md:text-xl dark:text-cyan-400">
                 <TypingEffect words={PERSONAL_INFO.roles} />
               </div>
             </div>
           </div>
 
           {/* Short Introduction */}
-          <p className="relative z-10 mt-4 max-w-sm text-sm leading-relaxed text-ink-secondary sm:max-w-xl sm:text-base md:mt-6 md:max-w-2xl md:text-lg">
+          <p className="relative z-10 mt-2.5 max-w-sm text-[13px] leading-relaxed text-ink-secondary sm:mt-4 sm:max-w-md sm:text-base md:mt-6 md:max-w-[430px] lg:max-w-xl md:text-lg">
             {PERSONAL_INFO.heroSummary}
           </p>
 
           {/* Two Primary Hero Buttons with React Bits Magnet */}
-          <div className="relative z-10 mt-6 flex flex-wrap items-center justify-center gap-4 md:mt-10">
+          <div className="relative z-10 mt-4 flex flex-wrap items-center justify-center gap-3 sm:mt-6 sm:gap-4 md:mt-10">
             <Magnet padding={40} magnetStrength={3.5} scale={1.03}>
               <a
                 href="#projects"
@@ -359,7 +359,7 @@ export default function HeroSection() {
       </div>
 
       {/* Bottom Scroll Indicator */}
-      <div className="relative z-10 mt-6 flex justify-center md:mt-10">
+      <div className="relative z-10 mt-3 flex justify-center sm:mt-6 md:mt-10">
         <a
           href="#about"
           onClick={(e) => scrollToSection(e, 'about')}

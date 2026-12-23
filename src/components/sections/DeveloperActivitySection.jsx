@@ -196,7 +196,7 @@ export default function DeveloperActivitySection() {
   return (
     <section
       id="activity"
-      className="flex min-h-[100svh] w-full max-w-full flex-col justify-center overflow-x-clip border-t border-hairline bg-surface-primary pb-16 pt-24 sm:pb-20 sm:pt-28"
+      className="flex w-full max-w-full flex-col justify-center overflow-x-clip border-t border-hairline bg-surface-primary pb-14 pt-20 sm:pb-20 sm:pt-28 md:min-h-[100svh]"
     >
       <div className="mx-auto w-full max-w-6xl min-w-0 px-4 sm:px-6">
         <Reveal>

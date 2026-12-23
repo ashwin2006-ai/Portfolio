@@ -645,6 +645,7 @@ const MagicBento = ({
   items = DEFAULT_ITEMS,
   columns = 4,
   rowHeight = 200,
+  autoRows = false,
   gap = 12,
   radius = 20,
   theme = 'dark',
@@ -1187,7 +1188,7 @@ const MagicBento = ({
 
   useIsomorphicLayoutEffect(() => {
     engineRef.current?.sync();
-  }, [items, cols, rowHeight, gap, radius, enableStars, enableSpotlight, enableBorderGlow]);
+  }, [items, cols, rowHeight, autoRows, gap, radius, enableStars, enableSpotlight, enableBorderGlow]);
 
   const ink = INK[palette];
   const accent = parseRgb(glowColor) ?? ink;
@@ -1218,7 +1219,8 @@ const MagicBento = ({
           '--mb-border-size': `${Math.round(Math.max(40, spotlightRadius) * 0.75)}px`
         }),
         gridTemplateColumns: `repeat(${span}, minmax(0, 1fr))`,
-        gridAutoRows: span === 1 ? `minmax(${rowHeight}px, auto)` : `${rowHeight}px`,
+        gridAutoRows:
+          autoRows || span === 1 ? `minmax(${rowHeight}px, auto)` : `${rowHeight}px`,
         gap: `${Math.max(0, gap)}px`,
         ...style
       }}

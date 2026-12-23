@@ -353,5 +353,6 @@ export const NAV_LINKS = [
   { label: 'Projects', href: '#projects' },
   { label: 'Experience', href: '#experience' },
   { label: 'Certifications', href: '#certifications' },
+  { label: 'Activity', href: '#activity' },
   { label: 'Contact', href: '#contact' },
 ];

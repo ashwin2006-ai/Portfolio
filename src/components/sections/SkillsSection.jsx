@@ -15,7 +15,6 @@ import {
   siMysql,
   siNextdotjs,
   siNodedotjs,
-  siOpenjdk,
   siPython,
   siReact,
   siSpringboot,
@@ -31,9 +30,26 @@ const VSCODE_PATH =
 
 const TECH_LOGOS = {
   Java: {
-    path: siOpenjdk.path,
     lightColor: '#EA580C',
     darkColor: '#FB923C',
+    strokeSvg: (color) => (
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke={color}
+        strokeWidth="1.9"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        className="h-full w-full"
+        aria-hidden="true"
+      >
+        <path d="M17 8h1.5a2.5 2.5 0 0 1 0 5H17" />
+        <path d="M4 8h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V8Z" />
+        <path d="M3 20.5h15" />
+        <path d="M8.5 3.5c0 1.2-1 1.6-1 2.7" />
+        <path d="M12.5 2.5c0 1.3-1 1.8-1 3" />
+      </svg>
+    ),
   },
   Python: {
     path: siPython.path,
@@ -97,8 +113,9 @@ const TECH_LOGOS = {
   },
   MySQL: {
     path: siMysql.path,
-    lightColor: '#0369A1',
+    lightColor: '#0284C7',
     darkColor: '#38BDF8',
+    wideScale: true,
   },
   MongoDB: {
     path: siMongodb.path,
@@ -299,7 +316,7 @@ function TechLogo({ name, isDark, className = 'h-4 w-4' }) {
     <svg
       viewBox="0 0 24 24"
       fill={color}
-      className={`shrink-0 ${className}`}
+      className={`shrink-0 ${entry.wideScale ? 'scale-[1.35]' : ''} ${className}`.trim()}
       aria-hidden="true"
     >
       <path d={entry.path} />
@@ -316,13 +333,13 @@ export default function SkillsSection() {
   const isDark = theme === 'dark';
   const [selectedCategory, setSelectedCategory] = useState('all');
 
-  const visibleGroups = useMemo(
-    () =>
-      selectedCategory === 'all'
-        ? SKILL_CATEGORIES
-        : SKILL_CATEGORIES.filter((group) => group.id === selectedCategory),
-    [selectedCategory]
-  );
+  const visibleGroups = useMemo(() => {
+    if (selectedCategory === 'all') {
+      return SKILL_CATEGORIES;
+    } else {
+      return SKILL_CATEGORIES.filter((group) => group.id === selectedCategory);
+    }
+  }, [selectedCategory]);
 
   const bentoItems = useMemo(
     () =>
@@ -342,7 +359,7 @@ export default function SkillsSection() {
           colSpan: selectedCategory === 'all' ? 3 : 1,
           rowSpan: 1,
           content: (
-            <div className="flex h-full min-w-0 flex-col justify-between gap-3">
+            <div className="flex h-full min-w-0 flex-col justify-start gap-4">
               <div className="min-w-0">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <span
@@ -406,7 +423,7 @@ export default function SkillsSection() {
   return (
     <section
       id="skills"
-      className="flex min-h-[100svh] w-full max-w-full flex-col justify-center overflow-x-clip border-t border-hairline bg-surface-primary pb-16 pt-24 sm:pb-20 sm:pt-28"
+      className="flex w-full max-w-full flex-col justify-center overflow-x-clip border-t border-hairline bg-surface-primary pb-14 pt-20 sm:pb-20 sm:pt-28 md:min-h-[100svh]"
     >
       <div className="mx-auto w-full max-w-6xl min-w-0 px-4 sm:px-6">
         {/* Section Heading & Category Filter Controls */}
@@ -441,79 +458,79 @@ export default function SkillsSection() {
                   : 'border border-hairline bg-card-glass text-ink-secondary hover:border-blue-500/35 hover:text-ink-primary'
               }`}
             >
-              All
-            </button>
-            {SKILL_CATEGORIES.map((group) => (
-              <button
-                key={group.id}
-                type="button"
-                role="tab"
-                aria-selected={selectedCategory === group.id}
-                onClick={() => setSelectedCategory(group.id)}
-                className={`min-h-[44px] min-w-[44px] whitespace-nowrap rounded-xl px-3 py-1.5 text-xs font-semibold transition sm:min-h-[36px] ${
-                  selectedCategory === group.id
-                    ? 'btn-primary-gradient text-white shadow-sm'
-                    : 'border border-hairline bg-card-glass text-ink-secondary hover:border-blue-500/35 hover:text-ink-primary'
+            All
+          </button>
+          {SKILL_CATEGORIES.map((group) => (
+            <button
+              key={group.id}
+              type="button"
+              role="tab"
+              aria-selected={selectedCategory === group.id}
+              onClick={() => setSelectedCategory(group.id)}
+              className={`min-h-[44px] min-w-[44px] whitespace-nowrap rounded-xl px-3 py-1.5 text-xs font-semibold transition sm:min-h-[36px] ${selectedCategory === group.id
+                ? 'btn-primary-gradient text-white shadow-sm'
+                : 'border border-hairline bg-card-glass text-ink-secondary hover:border-blue-500/35 hover:text-ink-primary'
                 }`}
-              >
-                {group.title}
-              </button>
-            ))}
-          </div>
-        </div>
-
-        {/* Main Interactive Layout — React Bits MagicBento */}
-        <div className="mt-8">
-          <MagicBento
-            key={selectedCategory}
-            items={bentoItems}
-            columns={selectedCategory === 'all' ? 6 : 1}
-            rowHeight={selectedCategory === 'all' ? 236 : 200}
-            gap={16}
-            radius={22}
-            theme={isDark ? 'dark' : 'light'}
-            glowColor={isDark ? '#38bdf8' : '#2563eb'}
-            textAutoHide={false}
-            enableBorderGlow={true}
-            enableSpotlight={true}
-            spotlightRadius={340}
-            enableStars={true}
-            particleCount={14}
-            enableTilt={true}
-            enableMagnetism={true}
-            clickEffect={true}
-            intro={true}
-          />
-        </div>
-
-        {/* Continuous Tech Stack Stream — React Bits LogoLoop */}
-        <div className="mt-8 w-full min-w-0 overflow-hidden rounded-3xl border border-hairline bg-card-glass px-4 py-5 sm:px-6">
-          <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-            <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-ink-muted">
-              Core Technologies
-            </span>
-            <span className="font-mono text-[11px] text-ink-muted">
-              Hover to pause · Drag to explore
-            </span>
-          </div>
-
-          <LogoLoop
-            logos={loopLogos}
-            speed={56}
-            direction="left"
-            logoHeight={28}
-            gap={44}
-            pauseOnHover={true}
-            scaleOnHover={true}
-            fadeOut={true}
-            fadeOutWidth={0.1}
-            labels="below"
-            muted={0}
-            ariaLabel="Technologies and tools logo loop"
-            className="text-ink-secondary"
-          />
+            >
+              {group.title}
+            </button>
+          ))}
         </div>
       </div>
-    </section>
+
+      {/* Main Interactive Layout — React Bits MagicBento */}
+      <div className="mt-8">
+        <MagicBento
+          key={selectedCategory}
+          items={bentoItems}
+          columns={selectedCategory === 'all' ? 6 : 1}
+          rowHeight={selectedCategory === 'all' ? 168 : 160}
+          autoRows={true}
+          gap={16}
+          radius={22}
+          theme={isDark ? 'dark' : 'light'}
+          glowColor={isDark ? '#38bdf8' : '#2563eb'}
+          textAutoHide={false}
+          enableBorderGlow={true}
+          enableSpotlight={true}
+          spotlightRadius={340}
+          enableStars={true}
+          particleCount={14}
+          enableTilt={true}
+          enableMagnetism={true}
+          clickEffect={true}
+          intro={true}
+        />
+      </div>
+
+      {/* Continuous Tech Stack Stream — React Bits LogoLoop */}
+      <div className="mt-8 w-full min-w-0 overflow-hidden rounded-3xl border border-hairline bg-card-glass px-4 py-5 sm:px-6">
+        <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+          <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-ink-muted">
+            Core Technologies
+          </span>
+          <span className="font-mono text-[11px] text-ink-muted">
+            Hover to pause · Drag to explore
+          </span>
+        </div>
+
+        <LogoLoop
+          logos={loopLogos}
+          speed={56}
+          direction="left"
+          logoHeight={28}
+          gap={44}
+          pauseOnHover={true}
+          scaleOnHover={true}
+          fadeOut={true}
+          fadeOutWidth={0.1}
+          labels="below"
+          muted={0}
+          ariaLabel="Technologies and tools logo loop"
+          className="text-ink-secondary"
+        />
+      </div>
+    </div>
+    </section >
   );
 }

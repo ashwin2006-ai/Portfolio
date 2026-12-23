@@ -10,10 +10,22 @@ const NAV_ITEMS = [
   { label: 'About', href: '#about' },
   { label: 'Skills', href: '#skills' },
   { label: 'Projects', href: '#projects' },
+  { label: 'Experience', href: '#experience' },
+  { label: 'Certifications', href: '#certifications' },
+  { label: 'Activity', href: '#activity' },
   { label: 'Contact', href: '#contact' },
 ];
 
-const SECTION_DOM_ORDER = ['top', 'about', 'skills', 'projects', 'contact'];
+const SECTION_DOM_ORDER = [
+  'top',
+  'about',
+  'skills',
+  'projects',
+  'experience',
+  'certifications',
+  'activity',
+  'contact',
+];
 
 export default function Navbar() {
   const { theme, toggleTheme } = useTheme();
@@ -197,6 +209,9 @@ export default function Navbar() {
             highlightTextColor="#ffffff"
             barColor={
               isDark ? 'rgba(15, 23, 42, 0.72)' : 'rgba(248, 250, 252, 0.9)'
+            }
+            panelColor={
+              isDark ? 'rgba(11, 18, 36, 0.98)' : 'rgba(255, 255, 255, 0.98)'
             }
             collapse={isMobile ? 'always' : 'auto'}
             ariaLabel="Primary Navigation"

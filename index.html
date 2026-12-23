@@ -25,14 +25,19 @@
       property="og:description"
       content="Building Intelligent Solutions Through Code. Explore projects in microservices architecture, AI cybersecurity, and full-stack engineering."
     />
+    <meta property="og:image" content="https://ashwin-portfolio-six-azure.vercel.app/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Ashwin C — AI &amp; Full Stack Developer Portfolio" />
 
     <!-- Twitter Card -->
-    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Ashwin C — AI &amp; Full Stack Developer" />
     <meta
       name="twitter:description"
       content="Building Intelligent Solutions Through Code. Explore projects in microservices architecture, AI cybersecurity, and full-stack engineering."
     />
+    <meta name="twitter:image" content="https://ashwin-portfolio-six-azure.vercel.app/og-image.png" />
 
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -81,13 +86,22 @@
               window.location.pathname + window.location.search
             );
           }
+          var savedTheme = null;
           try {
-            localStorage.removeItem('ashwin-portfolio-theme');
+            savedTheme = localStorage.getItem('ashwin-portfolio-theme');
           } catch (e) {}
-          var sessionTheme = sessionStorage.getItem('ashwin-portfolio-theme');
-          var theme = sessionTheme === 'dark' ? 'dark' : 'light';
+          if (savedTheme !== 'dark' && savedTheme !== 'light') {
+            try {
+              savedTheme = sessionStorage.getItem('ashwin-portfolio-theme');
+            } catch (e) {}
+          }
+          var theme = savedTheme === 'dark' ? 'dark' : 'light';
           document.documentElement.classList.toggle('dark', theme === 'dark');
           document.documentElement.classList.toggle('light', theme === 'light');
+          var metaTheme = document.querySelector('meta[name="theme-color"]');
+          if (metaTheme) {
+            metaTheme.setAttribute('content', theme === 'dark' ? '#05070e' : '#ffffff');
+          }
         } catch (e) {}
       })();
     </script>

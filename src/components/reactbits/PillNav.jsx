@@ -75,6 +75,8 @@ const ROOT =
   'group/nav relative inline-flex max-w-full items-center gap-[var(--pn-gap)] text-[length:var(--pn-font)] leading-none [-webkit-tap-highlight-color:transparent] [--pn-roll:calc(var(--pn-inner)/2_+_0.7em)] data-[collapsed]:flex data-[collapsed]:w-full data-[collapsed]:justify-between data-[layout=joined]:gap-[2px] data-[layout=joined]:rounded-full data-[layout=joined]:p-[var(--pn-pad)] data-[items=pill]:[--pn-item-gap:3px] data-[panel]:[background:transparent] data-[panel]:[box-shadow:none] data-[panel]:[-webkit-backdrop-filter:none] data-[panel]:[backdrop-filter:none]';
 const SURFACE =
   '[background:var(--pn-surface)] [box-shadow:var(--pn-shadow)] [-webkit-backdrop-filter:var(--pn-blur)] [backdrop-filter:var(--pn-blur)]';
+const PANEL_SURFACE =
+  '[background:var(--pn-panel-surface)] [box-shadow:var(--pn-shadow)] [-webkit-backdrop-filter:var(--pn-blur)] [backdrop-filter:var(--pn-blur)]';
 const RIM =
   'pointer-events-none absolute inset-0 z-[4] rounded-[inherit] [box-shadow:inset_0_0_0_1px_var(--pn-edge),inset_0_1px_0_var(--pn-rim)]';
 const ROOT_RIM =
@@ -173,6 +175,7 @@ const PillNav = ({
   highlightColor,
   highlightTextColor,
   barColor,
+  panelColor,
   textColor,
   bounce = 0.3,
   stretch = 0.5,
@@ -241,6 +244,7 @@ const PillNav = ({
     vars['--pn-surface'] = barColor;
     vars['--pn-solid'] = barColor;
   }
+  vars['--pn-panel-surface'] = panelColor || vars['--pn-surface'];
   if (textColor) {
     vars['--pn-strong'] = textColor;
     vars['--pn-text'] = `color-mix(in srgb, ${textColor} 64%, transparent)`;
@@ -837,7 +841,7 @@ const PillNav = ({
       )}
 
       {collapsed && panelShown && (
-        <div ref={panelRef} id={panelId} className={[PANEL, SURFACE].join(' ')}>
+        <div ref={panelRef} id={panelId} className={[PANEL, PANEL_SURFACE].join(' ')}>
           <ul className={MENU}>
             {items.map((item, index) => (
               <li key={`${item.label}-${index}`}>

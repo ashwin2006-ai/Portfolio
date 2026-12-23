@@ -51,7 +51,7 @@ export default function ProjectsSection() {
   return (
     <section
       id="projects"
-      className="w-full max-w-full overflow-x-clip border-t border-hairline bg-surface-secondary pb-16 pt-24 sm:pb-20 sm:pt-28"
+      className="w-full max-w-full overflow-x-clip border-t border-hairline bg-surface-secondary pb-14 pt-20 sm:pb-20 sm:pt-28"
     >
       <div className="mx-auto w-full max-w-6xl min-w-0 px-4 sm:px-6">
         {/* Section Heading & Filter Controls */}
@@ -223,8 +223,8 @@ export default function ProjectsSection() {
                         </div>
 
                         {/* Project Action Links */}
-                        <div className="mt-5 flex flex-wrap items-center gap-2.5 border-t border-hairline pt-4">
-                          {project.githubUrl && (
+                        <div className="mt-5 flex flex-wrap items-center justify-between gap-2.5 border-t border-hairline pt-4">
+                          {project.githubUrl ? (
                             <a
                               href={project.githubUrl}
                               target="_blank"
@@ -234,7 +234,11 @@ export default function ProjectsSection() {
                               <GithubIcon className="h-3.5 w-3.5" />
                               View Repository
                             </a>
-                          )}
+                          ) : !project.liveUrl ? (
+                            <span className="font-mono text-[11px] text-ink-muted">
+                              Repository pending · Hackathon prototype
+                            </span>
+                          ) : null}
 
                           {project.liveUrl && (
                             <a
