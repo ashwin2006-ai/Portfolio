@@ -3,7 +3,6 @@ import {
   Check,
   CheckCircle2,
   Copy,
-  Download,
   ExternalLink,
   FileText,
   Loader2,
@@ -443,27 +442,16 @@ export default function ContactSection() {
                         </a>
 
                         {PERSONAL_INFO.resumePath && (
-                          <div className="flex items-stretch overflow-hidden rounded-xl border border-hairline bg-surface-primary/75 transition hover:border-blue-500/45">
-                            <a
-                              href={PERSONAL_INFO.resumePath}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              title="View Resume (PDF)"
-                              className="flex flex-1 items-center justify-center gap-1.5 px-2.5 py-2.5 text-xs font-semibold text-ink-primary transition hover:text-blue-600 dark:hover:text-cyan-400"
-                            >
-                              <FileText className="h-3.5 w-3.5 shrink-0 text-cyan-500" />
-                              <span>Resume</span>
-                            </a>
-                            <a
-                              href={PERSONAL_INFO.resumePath}
-                              download={PERSONAL_INFO.resumeFileName}
-                              aria-label="Download Resume PDF"
-                              title="Download Resume PDF"
-                              className="flex items-center justify-center border-l border-hairline px-2.5 text-ink-secondary transition hover:bg-blue-500/10 hover:text-blue-600 dark:hover:text-cyan-400"
-                            >
-                              <Download className="h-3.5 w-3.5" />
-                            </a>
-                          </div>
+                          <a
+                            href={PERSONAL_INFO.resumePath}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            title="View Resume (PDF)"
+                            className="flex items-center justify-center gap-2 rounded-xl border border-hairline bg-surface-primary/75 px-3 py-2.5 text-xs font-semibold text-ink-primary transition hover:border-blue-500/45 hover:text-blue-600 dark:hover:text-cyan-400"
+                          >
+                            <FileText className="h-3.5 w-3.5 shrink-0 text-cyan-500" />
+                            <span>Resume</span>
+                          </a>
                         )}
                       </div>
                     </div>
